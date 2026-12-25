@@ -311,24 +311,25 @@ class Village extends Phaser.Scene {
     if(plan&&plan.width===width&&plan.height===height&&plan.step===this.zoomStep)return plan;
     return this.viewPlan=manualCamera(width,height,this.zoomStep);
   }
-  changeView(step:number){
+  changeView(step:number,automatic=false){
     if(this.controller.paused||this.mapExport)return;
+    if(!automatic&&step===0)this.scenicCameraUntil=0;
     this.zoomStep=Phaser.Math.Clamp(step,FAR_STEP,3);
     this.controller.ui.onWideView?.(this.zoomStep<=FAR_STEP/2);
     try{localStorage.setItem(VIEW_KEY,String(this.zoomStep));}catch{/* Private browsing can disallow storage. */}
   }
   private setScenicCamera(until:number){
     this.scenicCameraUntil=Math.max(this.scenicCameraUntil,until);
-    if(!this.controller.paused&&!this.mapExport)this.changeView(FAR_STEP);
+    if(!this.controller.paused&&!this.mapExport)this.changeView(FAR_STEP,true);
   }
   private syncScenicCamera(now:number){
     if(this.scenicCameraUntil>now){
-      if(this.zoomStep!==FAR_STEP)this.changeView(FAR_STEP);
+      if(this.zoomStep!==FAR_STEP)this.changeView(FAR_STEP,true);
       return;
     }
     if(this.scenicCameraUntil!==0){
       this.scenicCameraUntil=0;
-      if(this.zoomStep!==0)this.changeView(0);
+      if(this.zoomStep!==0)this.changeView(0,true);
     }
   }
   reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
