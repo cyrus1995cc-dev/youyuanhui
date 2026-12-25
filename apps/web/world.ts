@@ -22,6 +22,7 @@ import { ATTRACTIONS, nearbyAttraction, attractionAt, ATTRACTION_LIGHT_MS, type 
 import {STAGE_SHOW_DURATION,stageCamera} from '../../packages/stage-performance.ts';
 import {ParkSecrets} from './park-secrets-effects.ts';
 import {CASTLE_SHOW_DURATION} from './castle-light-show.ts';
+import {TREE_WISH_DURATION} from './tree-wish-effect.ts';
 import {beginGesture,endGesture,GestureSheets} from './visitor-gestures.ts';
 import {GESTURE_COOLDOWN_MS,WAND_COOLDOWN_MS,greetingGesture,isParkGesture,type ParkGesture,type SocialGesture} from '../../packages/gestures.ts';
 import {nearbySecret,secretDistance,secretSpot,type SecretSpot,type SecretId,type Wish} from './park-secrets.ts';
@@ -304,6 +305,7 @@ class Village extends Phaser.Scene {
   programme!:ParkProgram;storyWorld!:ResidentStoryWorld;
   private zoomStep=savedViewStep();
   private viewPlan?:ReturnType<typeof manualCamera>;
+  private scenicCameraUntil=0;
   private cameraPlan({width,height}:{width:number;height:number}){
     const plan=this.viewPlan;
     if(plan&&plan.width===width&&plan.height===height&&plan.step===this.zoomStep)return plan;
@@ -314,6 +316,20 @@ class Village extends Phaser.Scene {
     this.zoomStep=Phaser.Math.Clamp(step,FAR_STEP,3);
     this.controller.ui.onWideView?.(this.zoomStep<=FAR_STEP/2);
     try{localStorage.setItem(VIEW_KEY,String(this.zoomStep));}catch{/* Private browsing can disallow storage. */}
+  }
+  private setScenicCamera(until:number){
+    this.scenicCameraUntil=Math.max(this.scenicCameraUntil,until);
+    if(!this.controller.paused&&!this.mapExport)this.changeView(FAR_STEP);
+  }
+  private syncScenicCamera(now:number){
+    if(this.scenicCameraUntil>now){
+      if(this.zoomStep!==FAR_STEP)this.changeView(FAR_STEP);
+      return;
+    }
+    if(this.scenicCameraUntil!==0){
+      this.scenicCameraUntil=0;
+      if(this.zoomStep!==0)this.changeView(0);
+    }
   }
   reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
   occupied:{x:number;y:number}[]=[];
@@ -451,8 +467,12 @@ class Village extends Phaser.Scene {
     const attraction=nearbyAttraction(this.position);
     if(this.controller.paused||attraction?.id!==id||!this.serverPosition||Math.hypot(attraction.x-this.serverPosition.x,attraction.y-this.serverPosition.y)>attraction.radius+45)return false;
     // A second tap during the lights is handled here, not a request to walk.
-    if(!this.environment.rides.celebrate(id))return id==='ferris';
+    if(!this.environment.rides.celebrate(id)){
+      if(id==='ferris')this.setScenicCamera(performance.now()+ATTRACTION_LIGHT_MS);
+      return id==='ferris';
+    }
     playParkSound('ride-lights',.82);
+    if(id==='ferris')this.setScenicCamera(performance.now()+ATTRACTION_LIGHT_MS);
     this.cancelRoute();this.controller.ui.onAttractionPlay(id,Date.now()+ATTRACTION_LIGHT_MS);return true;
   }
   waveGlowstick(){
@@ -543,7 +563,10 @@ class Village extends Phaser.Scene {
     if(id==='gift'){this.controller.ui.onDiscovery?.(id);this.controller.ui.onGiftBlessing?.();return true;}
     // The stage already announces the song on the canvas. Leave the
     // interaction clear so the new glowstick action is immediately visible.
-    if(id==='castle')this.controller.ui.onAttractionPlay(id,Date.now()+CASTLE_SHOW_DURATION);
+    if(id==='castle'){
+      this.setScenicCamera(performance.now()+CASTLE_SHOW_DURATION);
+      this.controller.ui.onAttractionPlay(id,Date.now()+CASTLE_SHOW_DURATION);
+    }
     const text:Record<string,string>={stage:'','snow-entry':'雪人伸出双手，送你一个暖暖的拥抱！',castle:'城堡星光秀已开启，抬头看烟花吧。',cocoa:'捧一杯热可可，歇一会。推摇杆继续出发。'};
     this.controller.ui.onDiscovery?.(id);this.controller.ui.onSecretMessage(text[id]??'发现一份小惊喜');return true;
   }
@@ -570,6 +593,7 @@ class Village extends Phaser.Scene {
   }
   makeWish(value:Wish){
     const p=secretSpot('wish')!;if(!this.canDiscover(p)||!this.secrets.play('wish',value))return false;
+    this.setScenicCamera(performance.now()+TREE_WISH_DURATION);
     this.controller.ui.onDiscovery?.('wish');this.controller.ui.onAttractionPlay('tree',Date.now()+ATTRACTION_LIGHT_MS);
     this.controller.ui.onSecretMessage(`愿你${value}，让心愿在九吨的冬夜闪闪发光。`);return true;
   }
@@ -817,6 +841,7 @@ class Village extends Phaser.Scene {
     if(this.wasSitting!==this.secrets.sitting){this.wasSitting=this.secrets.sitting;this.controller.ui.onSitting?.(this.wasSitting);}
     const cam = this.cameras.main,viewport=this.controller.logicalViewport(cam),renderScale=this.controller.renderScale;
     if (!this.mapExport&&!this.controller.paused) {
+      this.syncScenicCamera(performance.now());
       cam.setLerp(frameBlend(.12,delta),frameBlend(.12,delta));
       const plan=this.cameraPlan(viewport),target=plan.zoom*renderScale;
       const ease=this.reducedMotion.matches?1:frameBlend(.22,delta);
