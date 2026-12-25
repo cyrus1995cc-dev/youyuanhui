@@ -1,0 +1,32 @@
+# Dependencies and generated output
+node_modules/
+dist/
+
+# Local runtime state, secrets and logs
+.local-data/
+runtime/.local-data/
+.env
+.env.*
+!.env.example
+*.log
+
+# Test and preview artifacts
+test-results/
+previews/
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+/*-preview.webp
+/mobile-clarity-after.webp
+/video-feedback-frame.webp
+/outfit-idle-front-preview.webp
+/skate-outfits-preview.webp
+/login-lan-checked.webp

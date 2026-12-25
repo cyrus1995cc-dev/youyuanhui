@@ -1,0 +1,25 @@
+.result-seal.result-missed{background:#eee5d7;border-color:#c6a887;color:#927052}
+#root .blessing-overlay{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 38%,#341f2ac9,#0e2037f2);backdrop-filter:none}
+.blessing-card{position:relative;display:grid;justify-items:center;gap:18px;text-align:center;width:min(100%,670px);padding:clamp(28px,6vw,64px) clamp(24px,7vw,74px);border-radius:26px;border:1px solid #bc9860;box-shadow:0 0 0 5px #b8996229,0 26px 90px #09132299;background:radial-gradient(ellipse at top,#fff2ce,#fbf0df 60%);color:#2c5248;animation:blessing-reveal .35s ease-out}
+.blessing-card>p{font-size:12px;letter-spacing:.1em;color:#795d46}
+.blessing-card>h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(23px,4vw,43px);line-height:1.5}
+.blessing-card .primary-button{width:auto;min-width:145px}
+.blessing-emblem{display:flex;align-items:center;gap:14px;color:#963e45}
+.blessing-emblem svg:first-child,.blessing-emblem svg:last-child{color:#a87736}
+.blessing-close{position:absolute;top:10px;right:10px}
+@keyframes blessing-reveal{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.blessing-card{animation:none}}
+#root .help-copy .help-block{border-top:1px solid #dbd3bd;padding:12px 0 2px}
+#root .help-copy .help-block h3{margin:0 0 4px;color:#32584c;font-size:14px}
+#root .help-copy .help-block p{line-height:1.75;margin:0;color:#55695d}
+@media(min-width:900px) and (min-height:501px){
+ #root .village-shell .minigame.polished-game.game-spot{inset:0;width:100%;height:100%;border:0;border-radius:0;transform:none;padding:12px clamp(16px,3vw,48px);gap:0}
+ #root .village-shell .game-spot .game-heading{margin:0}
+ #root .village-shell .game-spot .game-heading h1{margin:0;font-size:clamp(20px,2vw,30px)}
+ #root .village-shell .game-spot .game-heading :is(.eyebrow,p:last-child){display:none}
+ #root .village-shell .game-spot .game-stage{flex:1;min-height:0;container-type:size}
+ #root .village-shell .game-spot .spot-board{width:min(100%,calc((100cqh - 84px) * 3.4286));max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;align-content:center}
+ #root .village-shell .game-spot .spot-toolbar,#root .village-shell .game-spot .spot-observations{grid-column:1/-1}
+ #root .village-shell .game-spot .spot-picture-frame{margin:0;min-width:0}
+ #root .village-shell .game-spot .game-footnote{padding:6px 0 0}
+}

@@ -1,0 +1,37 @@
+.gift-compose{text-align:center;background:#eee8d8;border:1px solid #d9c6a3;padding:21px 15px;border-radius:13px}
+.gift-compose h3{font-family:"Songti SC",serif;color:#405f50;font-size:19px;font-weight:600;margin-bottom:10px}
+.gift-compose p{font-size:11px;line-height:1.9;color:#8c8066}.gift-compose .primary-button{margin-top:17px;font-size:13px;padding:12px}
+.gift-compose .error-text{color:#a74c36;font-size:11px}
+.gift-catalog{margin-top:19px;border-top:1px solid #e4d7bd;padding-top:11px;color:#6b796b}
+.gift-catalog summary{font-size:12px;cursor:pointer;min-height:44px;line-height:44px}
+.gift-catalog>p{font-size:10px;line-height:1.8;color:#93886e;padding:3px 0 11px}
+.gift-catalog>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;line-height:1.8;padding:10px 0;border-bottom:1px solid #e7deca}
+.gift-catalog>div>small{white-space:nowrap;color:#9a7c50;font-size:10px}.gift-catalog .sold-out{color:#a7a490}
+.gift-admin-note{font-size:12px;line-height:1.8;color:#899179;margin:0 0 15px}
+.gift-stock-table table{min-width:600px}.gift-stock-table th:first-child{width:60%}.gift-stock-table td{padding:7px 5px}
+.gift-stock-table input{font-size:12px;min-height:43px;padding:8px}.gift-stock-table input[type=number]{min-width:82px}
+.gift-stock-total{font-size:13px;color:#66765c;margin:17px 0 2px}.gift-stock-total b{font-size:20px;font-family:Georgia,serif;font-weight:400;padding:0 4px}
+.gift-record-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.gift-record-filters label{margin:0;font-size:11px;color:#899179}.gift-record-filters input,.gift-record-filters select{margin-top:8px;font-size:12px}
+.gift-record-filters select{width:100%;padding:11px;min-height:48px;max-width:100%;background:#fffdf6;border:1px solid #dfddcf;color:#53684b;border-radius:9px}
+.gift-record-filters button.secondary-button{margin:0;min-height:48px;font-size:12px;gap:5px;padding:10px 12px}
+.gift-record-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0;font-size:11px;color:#8c917b}
+.gift-record-actions button.secondary-button{margin:0;max-width:165px;min-height:44px;font-size:11px;padding:10px;gap:5px}
+.gift-records table{min-width:700px}.record-account{display:block;max-width:160px;overflow-wrap:anywhere;font-size:9px;line-height:1.5;color:#979d8e;margin-top:5px}
+@media(max-width:500px){.gift-record-filters{grid-template-columns:1fr}.gift-record-filters button.secondary-button{max-width:none;width:100%}.admin-shell{padding:21px 17px}.gift-record-filters label{font-size:12px}}
+@media(max-width:500px){
+  .gift-stock-table table,.gift-records table{min-width:0;display:block}
+  .gift-stock-table thead,.gift-records thead{display:none}
+  .gift-stock-table tbody,.gift-records tbody{display:block}
+  .gift-stock-table tr,.gift-records tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;padding:15px 13px;border:1px solid #e4decc;border-radius:11px;background:#fffcf4;margin-bottom:12px}
+  .gift-stock-table td,.gift-records td{display:block;min-width:0;border:0;padding:0;font-size:13px;overflow-wrap:anywhere}
+  .gift-stock-table td::before,.gift-records td::before{content:attr(data-label);display:block;font-size:10px;line-height:1.6;color:#93957c;margin-bottom:6px}
+  .gift-stock-table td:first-child{grid-column:1/-1}.gift-stock-table td:first-child::before{display:none}
+  .gift-stock-table input[type=number]{min-width:0;width:100%}.gift-stock-table td:nth-child(n+3){padding:0 0 7px}
+  .gift-stock-table td:nth-child(n+3)::before{margin-bottom:17px}
+  .gift-records tr{grid-template-columns:1fr 1fr;gap:17px 12px}
+  .gift-records td:first-child,.gift-records td:nth-child(2){grid-column:1/-1}
+  .gift-records td:nth-child(2){font-size:16px;color:#365742}
+  .gift-records td:last-child{grid-column:1/-1;font-size:12px;border-top:1px solid #e7e1cf;padding-top:13px}
+  .gift-records .record-account{max-width:none;font-size:10px}.gift-records td:last-child .record-account{display:inline;margin-left:10px}
+}

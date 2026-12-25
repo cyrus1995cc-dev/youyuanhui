@@ -1,0 +1,18 @@
+services:
+  carnival:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8092:8092"
+    volumes:
+      - type: bind
+        source: ../.env.local
+        target: /app/.env.local
+        read_only: true
+        bind:
+          create_host_path: false
+      - carnival-logs:/app/.local-data
+volumes:
+  carnival-logs:

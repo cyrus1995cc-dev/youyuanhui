@@ -1,0 +1,102 @@
+/* Mobile exploration: one status row, one tool dock, contextual actions. */
+.village-header .eyebrow{display:none}
+.village-header{top:calc(15px + env(safe-area-inset-top));left:20px;right:20px}
+.village-header h1{font-size:21px;margin:0;letter-spacing:1px}
+.village-header .round-button{width:44px;height:44px}
+.map-status{top:calc(66px + env(safe-area-inset-top));left:20px;right:20px;pointer-events:none}
+.map-status>span{max-width:calc(100% - 68px);font-size:10px;padding:6px 9px;line-height:1.3}
+.demo-ribbon{top:calc(68px + env(safe-area-inset-top));right:20px;font-size:9px;padding:4px 7px}
+.area-chip{top:calc(103px + env(safe-area-inset-top));left:21px;padding:0;background:transparent;border:0;font-size:11px;gap:5px;text-shadow:0 1px 5px #173441}
+.mini-map-button{top:calc(105px + env(safe-area-inset-top));right:20px;width:61px;padding:4px;border-radius:11px}
+.mini-map-button>span{font-size:9px;letter-spacing:0;margin:4px 0 2px}
+.world-vignette{background:linear-gradient(#20394bdd, #20394b77 85px,transparent 155px,transparent 82%,#253c4b44 100%)}
+.bottom-nav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));height:58px;border-radius:18px;backdrop-filter:none}
+.bottom-nav button{min-height:48px;min-width:78px;font-size:10px;gap:3px}
+.bottom-nav .puzzle-nav{padding-right:17px}
+.puzzle-nav b{top:3px;right:9px;min-width:24px;height:18px;font-size:9px;border:1px solid #fff9ed}
+.world-controls{left:18px;right:18px;bottom:calc(89px + env(safe-area-inset-bottom));pointer-events:none;justify-content:flex-start}
+.world-controls .joystick{width:80px;height:80px;pointer-events:auto}
+.control-note{position:absolute;left:0;bottom:87px;padding:6px 8px;white-space:nowrap;background:#233f4bd9}
+.control-note span{font-size:10px}
+.featured-stall,.near-prompt,.wayfinding{left:auto;right:18px;top:auto;bottom:calc(112px + env(safe-area-inset-bottom));max-width:calc(100% - 132px);width:210px;min-height:55px;border-radius:13px}
+.featured-stall{gap:9px;padding:10px 12px;background:#fff0d5f5}
+.featured-stall span{font-size:12px;line-height:1.4}
+.featured-stall small{font-size:10px;margin-top:3px;line-height:1.5}
+.featured-stall>span,.near-prompt>span{flex:1;min-width:0}
+.near-prompt{transform:none;white-space:normal;gap:9px;padding:10px 12px}
+.near-prompt:active{transform:scale(.97)!important}
+.near-prompt span{font-size:12px;line-height:1.4;gap:3px}
+.near-prompt small{font-size:10px;line-height:1.5}
+.near-prompt>svg:first-child{width:18px}
+.wayfinding{padding:10px 3px 10px 11px;gap:7px;min-height:66px}
+.wayfinding small{font-size:9px;letter-spacing:0}
+.wayfinding strong{font-size:11px;margin:5px 0 7px}
+.wayfinding .icon-button{width:36px;height:44px;flex-shrink:0}
+.collection-ready{background:#f6dc9a}
+
+/* An illustrated holiday fragment is the reward; the next stall is available here. */
+.result-fragment{position:relative;width:124px;height:124px;margin:0 auto 20px;filter:drop-shadow(0 3px 3px #55442b40);animation:fragment-arrive .45s ease-out}
+.result-fragment>span{position:absolute;right:-5px;bottom:3px;display:flex;align-items:center;gap:3px;border:1px solid #d6b06e;border-radius:20px;padding:5px 8px;background:#fff1d3;color:#686642;font-size:10px}
+.result-pieces{gap:12px;margin:18px 0}
+.result-pieces>span{position:relative;isolation:isolate;overflow:hidden;border:2px solid transparent}
+.result-pieces .just-earned{border-color:#bd9554;box-shadow:0 0 0 3px #dfc7974d}
+.result-modal .next-game-button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:12px 14px;margin-top:10px;background:#ede9d9;color:#5e6b50;border:1px solid #d9d8c0;border-radius:10px;min-height:54px}
+.next-game-button>span{flex:1;font-size:12px;font-weight:600}
+.next-game-button small{display:block;margin-top:4px;font-size:10px;font-weight:400;color:#85856b}
+.result-modal .primary-button{margin-top:18px}
+@keyframes fragment-arrive{from{opacity:0;transform:translateY(8px) rotate(-6deg) scale(.9)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+
+/* Remaining challenges share the park's blue-hour palette. */
+.standard-game{--cream:#fbf0dc;--muted:#c9b997;background:radial-gradient(ellipse at 50% 15%,#365463,#1c333f 78%);color:#f7ead0}
+.standard-game .game-header>span{color:#d5c7a9;font-size:11px}
+.standard-game .game-header .timer{color:#f0dcaf;font-size:14px;font-variant-numeric:tabular-nums}
+.standard-game .game-header .icon-button{color:#f3e1bc}
+.standard-game .game-heading .eyebrow{color:#c6b493;letter-spacing:1.5px}
+.standard-game .game-heading h1{color:#fff0cc}
+.standard-game .game-heading>p:last-child{color:#e0d1b5;font-size:11px}
+.standard-game .game-score{color:#d6c8ad}
+.standard-game .game-score b{color:#ffe2a4}
+.standard-game .game-score small{color:#bbbba9}
+.standard-game .game-score>span:last-child{color:#e1c393;font-size:10px}
+.standard-game .game-progress{background:#e3cd9e26;height:3px}
+.standard-game .game-progress i{background:linear-gradient(90deg,#bd9259,#f1d898)}
+.standard-game .game-footnote{color:#c1b89f;font-size:10px}
+.standard-game .picture-label,.standard-game .snow-instruction,.standard-game .snow-legend{color:#d8c9ac}
+.standard-game .order-label,.standard-game .packing-board h2,.standard-game .packing-board>p{color:#d7c6a5}
+.standard-game .packing-board h2 span{color:#f3dfb2}
+.standard-game .packing-box{background:#f3e6cd;border:1px solid #bca478;box-shadow:0 3px 0 #102c3a66}
+.standard-game .snow-hole{background:radial-gradient(ellipse at 50% 76%,#9faecb35 0%,#9faecb35 55%,transparent 57%);border-bottom-color:#8f9aa6}
+.game-memory{display:flex;flex-direction:column;overflow-y:auto}
+.game-memory .game-stage{flex:1;min-height:0;display:flex;align-items:center;padding:0 0 10px}
+.memory-collection{width:100%;padding:14px 11px 13px;background:#172f3bd9;border:1px solid #a99d7a66;border-radius:18px;box-shadow:inset 0 1px 0 #e8d3a422,0 12px 25px #10293640}
+.memory-table-caption{display:flex;justify-content:space-between;align-items:center;padding:0 3px 13px;color:#e8d4af;gap:10px}
+.memory-table-caption>span{font-size:12px;letter-spacing:.5px}
+.memory-table-caption small{font-size:11px;color:#d2c4a8}
+.memory-board{grid-template-columns:repeat(4,1fr);gap:9px;padding:0}
+.memory-card{aspect-ratio:4/5;border-radius:9px;box-shadow:0 3px 0 #132a35}
+.memory-card>span{border-radius:9px;border:1px solid #c1a476;gap:7px}
+.card-back{background:linear-gradient(140deg,#58776d,#34544e);color:#f4dbab;overflow:hidden}
+.card-back:before{content:'';position:absolute;inset:5px;border:1px solid #d4c29166;border-radius:5px}
+.card-back>svg{z-index:1;filter:drop-shadow(0 2px 1px #203c32)}
+.card-back>small{font-size:6px;letter-spacing:1px;color:#d8c9a5}
+.card-front{background:#f4e7cd;color:#685839;justify-content:center}
+.card-front>img{width:76%;height:62%;object-fit:contain;filter:drop-shadow(0 2px 1px #57432b20)}
+.card-front>small{font-size:10px;line-height:1.2;color:#6f6245}
+.memory-card.matched .card-front{background:#cbdac3;border-color:#a8ba90}
+.memory-card.matched .card-front>img{opacity:.78}
+.memory-card .pair-check{background:#55745b;color:#fff2ce;border-radius:50%;padding:2px;width:17px;height:17px;right:3px;bottom:3px}
+.memory-table-note{display:flex;align-items:center;justify-content:center;gap:5px;padding-top:15px;color:#c4bda6;font-size:10px;line-height:1.6;text-align:center}
+@media(max-width:360px){
+ .village-header{left:17px;right:17px}.village-header h1{font-size:20px}.village-header h1 small{font-size:9px}
+ .map-status{left:17px;right:17px}.area-chip{left:18px;font-size:10px}.mini-map-button{right:17px;width:58px}
+ .featured-stall,.near-prompt,.wayfinding{right:16px;max-width:calc(100% - 124px)}
+ .featured-stall,.near-prompt{padding:10px;gap:7px}.featured-stall span,.near-prompt span{font-size:11px}
+ .bottom-nav{left:14px;right:14px}.bottom-nav button{min-width:74px;font-size:9px}
+ .memory-collection{padding:12px 9px}.memory-board{gap:7px}.card-front>small{font-size:9px}.memory-table-note{font-size:9px}
+}
+@media(max-height:720px){
+ .standard-game .game-heading h1{font-size:20px;margin:4px 0}.standard-game .game-score{margin-top:12px}.game-memory .game-progress{margin-bottom:12px}
+ .memory-table-note{padding-top:10px}.memory-collection{padding-top:11px;padding-bottom:10px}.memory-table-caption{padding-bottom:10px}
+ .result-fragment{width:96px;height:96px;margin-bottom:13px}.result-modal .result-score{padding:10px 6px}.result-modal .result-pieces{margin:12px 0}
+}
+@media(prefers-reduced-motion:reduce){.result-fragment{animation:none}.memory-card>span{transition:none}}

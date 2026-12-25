@@ -1,0 +1,95 @@
+/* Wide park canvas; readable, bounded tools and games above it. */
+.desktop-control-note,.pc-instructions{display:none}
+@media(min-width:900px){
+  .phone-shell.village-shell{max-width:none;width:100%;height:var(--game-height);box-shadow:none;border:0}
+  .village-shell{--desktop-gutter:32px}
+  .village-shell .village-header{top:26px;left:var(--desktop-gutter);right:var(--desktop-gutter)}
+  .village-shell .village-header h1{font-size:29px;letter-spacing:3px}
+  .village-shell .village-header h1 small{font-size:11px;margin-left:14px}
+  .village-shell .village-header .eyebrow{font-size:8px}
+  .village-shell .village-header .round-button{width:44px;height:44px}
+  .village-shell .park-music-toggle{top:26px;right:88px}
+  .village-shell .map-status{top:102px;left:var(--desktop-gutter);right:auto;max-width:420px}
+  .village-shell .map-status>span{font-size:12px;max-width:100%;padding:8px 12px}
+  .village-shell .area-chip{left:var(--desktop-gutter);top:145px;font-size:11px}
+  .village-shell .demo-ribbon{top:86px;right:var(--desktop-gutter);font-size:10px}
+  .village-shell .mini-map-button{top:130px;right:var(--desktop-gutter);width:112px;padding:7px;border-radius:12px}
+  .village-shell .mini-map-button>span{font-size:11px;padding-top:5px}
+  .village-shell .bottom-nav{left:50%;right:auto;bottom:24px;transform:translateX(-50%);width:390px;height:68px;border-radius:18px}
+  .village-shell .bottom-nav button{min-width:100px;min-height:56px;font-size:12px}
+  .village-shell .bottom-nav svg{width:22px;height:22px}
+  .village-shell .near-prompt{left:auto;right:var(--desktop-gutter);bottom:116px;transform:none;max-width:320px;min-width:240px;white-space:normal}
+  .village-shell .near-prompt:active{transform:scale(.98)!important}
+  .village-shell .near-prompt span{font-size:14px}.village-shell .near-prompt small{font-size:11px}
+  .village-shell .featured-stall,.village-shell .wayfinding{left:var(--desktop-gutter);top:195px;bottom:auto;right:auto;max-width:310px}
+  .village-shell .wayfinding{width:310px}
+  .village-shell .featured-stall span,.village-shell .wayfinding strong{font-size:13px}
+  .village-shell .featured-stall small,.village-shell .wayfinding small{font-size:11px}
+  .village-shell .world-vignette{background:linear-gradient(#21394ba6,transparent 210px,transparent 80%,#253c4b70)}
+  .village-shell .world-controls{left:var(--desktop-gutter);right:auto;bottom:28px}
+  .village-shell .toast{top:100px;max-width:500px;font-size:14px}
+  .village-shell .secret-message{bottom:112px;max-width:420px}
+  .village-shell .overlay{padding:24px;align-items:center}
+  .village-shell .modal{max-width:460px;max-height:100%}
+  .village-shell .sheet{width:min(740px,100%);max-width:100%;max-height:100%;border-radius:23px;box-shadow:var(--shadow);padding-bottom:25px}
+  .village-shell .sheet.holiday-sheet{width:min(820px,100%);max-height:100%}
+  .village-shell .sheet-toolbar .sheet-handle{display:none}
+  .village-shell .sheet-subtitle{font-size:13px}
+  .village-shell .sheet h2{font-size:27px}
+  .village-shell .sheet.tour-guide{width:min(940px,100%)}
+  .village-shell .tour-guide .guide-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .village-shell .tour-guide .tour-program-card{grid-column:auto}
+  .village-shell .guide-attractions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"map stalls" "legend stalls";gap:0 22px;align-items:start}
+  .village-shell .guide-attractions .park-overview{grid-area:map;max-width:none;width:100%;margin:0}
+  .village-shell .guide-attractions .overview-legend{grid-area:legend}
+  .village-shell .guide-attractions .stall-list{grid-area:stalls;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));grid-template-columns:minmax(0,1fr);gap:0;align-self:stretch;margin:0}
+  .village-shell .tour-guide .stall-item{padding:9px 10px;min-height:58px}
+  .village-shell .help-copy p{font-size:14px;line-height:1.9}
+  .village-shell .stall-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .village-shell .stall-item{margin:0;min-width:0}.village-shell .stall-copy{min-width:0}
+  .village-shell .landmark-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .village-shell .resident-dialogue-overlay{padding:24px;align-items:center}
+  .village-shell .resident-conversation{width:560px;max-width:100%;max-height:100%;border-radius:23px;padding:20px 26px 16px;border-bottom:1px solid #e1ca9f}
+  .village-shell .resident-conversation header:before{inset:-21px -26px -1px}
+  .village-shell .resident-line p{font-size:15px;line-height:1.9}
+  .village-shell .resident-answers button{font-size:14px;min-height:48px}
+  .village-shell .resident-relation,.village-shell .resident-farewell{font-size:12px}
+  .village-shell .minigame{inset:20px auto;left:50%;transform:translateX(-50%);width:min(700px,calc(100% - 48px));height:calc(100% - 40px);border:1px solid #d2b77b55;border-radius:22px;box-shadow:0 0 0 100vmax #142838c9,0 20px 70px #091c3599;--game-height:calc(100dvh - 80px)}
+  .village-shell .standard-game{padding:18px 30px}
+  .village-shell .game-heading h1{font-size:26px}.village-shell .game-heading>p:last-child{font-size:13px}
+  .village-shell .game-score{font-size:13px}.village-shell .game-header>span:not(.timer){font-size:12px}
+  .village-shell .game-footnote{font-size:12px}.village-shell .game-footnote>span{font-size:11px}
+  .village-shell .gift-game{padding:18px 30px 16px}
+  .village-shell .gift-game .gift-stage{width:min(100%,calc((100dvh - 350px) * .8))}
+  .village-shell .gift-game .gift-controls{max-width:430px}
+  .village-shell .gift-header h1{font-size:25px}.village-shell .gift-header p{font-size:11px}
+  .village-shell .gift-scorebar>span,.village-shell .gift-bottom-note{font-size:12px}
+  .village-shell .gift-controls>span{font-size:12px}
+  .village-shell .gift-controls .pc-instructions,.village-shell .action-buttons .pc-instructions{font-size:11px}
+  .village-shell .game-runner .action-buttons>span{font-size:12px}
+  .phone-shell.entry{max-width:1080px;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;align-content:center;align-items:center;padding:32px;gap:0 36px;background:var(--cream)}
+  .entry .entry-top{grid-column:1/-1;padding:0 0 28px}.entry .entry-art{height:560px;max-height:calc(100dvh - 140px);min-height:440px;border-radius:24px}
+  .entry .entry-content{padding:0 12px}.entry .entry-paper{padding-top:34px}.entry .entry-paper h1{font-size:56px}
+  .entry .entry-tonzong{height:270px;width:270px;bottom:25px}.entry .entry-castle{width:300px;bottom:30px}
+  .entry .entry-ferris{top:210px;width:175px}.entry .entry-invitation p{font-size:16px;line-height:2}
+  .entry .journey{padding:28px 0}.entry .journey span{font-size:13px}
+  .entry .entry-content form label{font-size:13px}.entry .entry-fineprint{font-size:12px}
+  .entry .entry-footer{font-size:11px;padding-top:30px}
+}
+@media(min-width:900px) and (pointer:fine){
+  .village-shell .world-controls{display:none}
+  .desktop-control-note{position:absolute;bottom:34px;left:32px;max-width:calc((100vw - 470px)/2);display:flex;flex-direction:column;gap:7px;pointer-events:none;color:#fff0ce;font-size:12px;line-height:1.7;text-shadow:0 1px 4px #142c3a}
+  .desktop-control-note kbd{font:11px monospace;display:inline-block;padding:4px 6px;border:1px solid #f7e4b055;border-radius:5px;background:#1a394b99}
+  .pc-instructions{display:inline}.touch-instructions{display:none}
+  .village-shell button:hover:not(:disabled){filter:brightness(1.06)}
+  .village-shell .stall-item:hover,.village-shell .resident-answers button:hover{border-color:#a88b51}
+  /* Keep the desktop pointer festive without adding a heavy cursor graphic. */
+  .village-shell .world canvas{cursor:url('/assets/ui/holiday-tree-cursor.png') 24 3,pointer}
+}
+@media(min-width:900px) and (max-height:700px){
+  .village-shell{--desktop-gutter:24px}.village-shell .village-header{top:18px}
+  .village-shell .map-status{top:82px}.village-shell .area-chip{top:122px}
+  .village-shell .featured-stall,.village-shell .wayfinding{top:162px}
+  .entry .entry-art{min-height:400px}.village-shell .game-heading h1{font-size:22px}
+  .village-shell .game-heading{margin-top:2px}.village-shell .game-heading .eyebrow{display:none}
+}

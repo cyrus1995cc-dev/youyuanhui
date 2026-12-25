@@ -1,0 +1,117 @@
+.phone-shell.gate-entry{
+  --edge:clamp(14px,4.6vw,36px);
+  --safe:env(safe-area-inset-top);
+  max-width:none;min-height:var(--game-height);border:0;box-shadow:none;
+  background:#233951;color:#fff6e5;padding-bottom:env(safe-area-inset-bottom);
+}
+.gate-entry-header{position:absolute;inset:calc(10px + var(--safe)) var(--edge) auto;display:flex;align-items:center;justify-content:space-between}
+.gate-entry-header .company-logo{width:clamp(130px,38vw,182px);height:auto;max-width:calc(100% - 108px);user-select:none}
+.gate-entry-header .park-audio-buttons{position:static;gap:8px}
+.gate-entry-header .round-button{min-width:44px;background:transparent;color:#fff6e5;border-color:#ffffff55;box-shadow:none}
+.gate-entry-header [aria-pressed=true]{background:#30574f;color:#ffe6aa;border-color:#d6ad6899}
+
+/* Keep the painted arch in view even when trimming the sky and paving. */
+.gate-artwork{position:relative;width:100%;overflow:hidden;pointer-events:none}
+.gate-entry{padding-top:calc(64px + var(--safe))}
+.gate-entry>.gate-artwork{height:clamp(208px,calc(100svh - 433px - var(--safe) - env(safe-area-inset-bottom)),620px)}
+.gate-art-picture{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.gate-artwork:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 78%,#233951)}
+.gate-snow i{position:absolute;top:-12px;width:3px;height:3px;border-radius:50%;background:#fff9e8;opacity:.65;animation:gate-snowfall linear infinite}
+.gate-snow i:nth-child(3n){width:2px;height:2px;opacity:.45}
+@keyframes gate-snowfall{to{transform:translate(25px,100dvh)}}
+
+.gate-invitation{
+  position:relative;width:min(420px,100% - 2 * var(--edge));margin:-32px auto 0;
+  border-radius:18px;padding:22px 24px 18px;
+  background:linear-gradient(150deg,#fff8e9,#f9edd6);color:#244c43;
+  box-shadow:0 8px 22px #10284040,inset 0 0 0 1px #e6d2aa;
+}
+.gate-invitation h1,.gate-invitation-copy,.gate-recovery,.gate-entry-tip,.gate-entry-fineprint{text-align:center}
+.gate-invitation-copy{color:#505f54;margin-top:4px}
+.gate-journey,.gate-journey span,.gate-entry-footer,.gate-skip,.gate-invitation .text-button{display:flex;align-items:center;justify-content:center;gap:8px}
+.gate-journey{margin:15px 0 18px}
+.gate-journey span{gap:4px;font-size:12px;white-space:nowrap}
+.gate-journey svg{color:#8b5b2f}
+.gate-journey i{width:3px;height:3px;border-radius:50%;background:#c79d60}
+.gate-invitation label{font-size:13px;font-weight:600;color:inherit;margin-bottom:6px}
+.gate-invitation input{height:48px;border-color:#b5a483;background:#fffdf7;color:#1a403a;caret-color:#24574d}
+.gate-invitation input::placeholder{color:#676b5e}
+.gate-invitation :focus-visible{outline-color:#24574d;outline-offset:2px}
+.gate-invitation .primary-button{background:#24574d;color:#fff6e5;min-height:48px;font-size:16px;padding:12px;box-shadow:0 4px 10px #173e361c}
+.gate-enter-button{margin-top:12px}
+.gate-enter-button svg,.gate-entry-footer svg,.gate-arrival-note svg{color:#ffdf97}
+.gate-invitation .primary-button:disabled{background:#546e65;opacity:1;box-shadow:none}
+.gate-invitation .text-button{margin:auto;color:#24574d}
+.gate-recovery p{font-size:14px;line-height:1.7;margin-bottom:14px}
+.gate-entry-tip,.gate-entry-fineprint{margin-top:10px;line-height:1.5;font-size:12px;color:#495c50}
+.gate-entry-fineprint{margin-top:5px;font-size:11px;color:#6a604a}
+.gate-entry-footer{padding:14px 0;font-size:11px;color:#f0deb8}
+@media(hover:hover){.gate-invitation .primary-button:enabled:hover{background:#163f37}}
+
+@media(max-height:720px) and (orientation:portrait){
+ .gate-entry>.gate-artwork{height:max(202px,calc(100svh - 394px - var(--safe) - env(safe-area-inset-bottom)))}
+ .gate-invitation{padding:13px 17px}
+ .gate-journey{margin:10px 0 12px}
+ .gate-entry-tip{margin-top:7px}
+ .gate-invitation-copy{margin:0}
+}
+@media(max-width:359px){
+ .gate-journey{gap:6px}
+ .gate-journey span{font-size:11px}
+ .gate-entry-footer{padding:6px 0}
+}
+@media(min-height:501px) and (orientation:landscape),(min-width:900px) and (min-height:501px){
+ .phone-shell.gate-entry{
+   display:grid;grid-template-columns:minmax(0,min(52dvh,(100dvh - 138px)/1.5,533px)) minmax(285px,420px);
+   gap:clamp(20px,4vw,64px);place-content:center;align-items:center;
+   padding:calc(76px + var(--safe)) var(--edge) 54px;
+   background:radial-gradient(ellipse at 30% 45%,#50617d,#233951 65%);
+ }
+ .gate-entry-header{top:calc(18px + var(--safe))}
+ .gate-entry>.gate-artwork{height:auto;aspect-ratio:2/3;border-radius:18px}
+ .gate-entry .gate-art-picture{object-fit:contain}
+ .gate-entry>.gate-artwork:after{display:none}
+ .gate-invitation{width:100%;margin:0;padding:clamp(18px,3vw,32px)}
+ .gate-entry-footer{position:absolute;inset:auto 0 4px;font-size:12px}
+}
+@media(min-width:900px) and (min-height:501px){
+ #root .gate-entry .gate-invitation h1{font-size:29px}
+ .gate-journey{margin:20px 0 24px}
+ .gate-entry-fineprint{font-size:12px}
+}
+
+.gate-arrival{position:fixed;inset:0;z-index:90;background:#233951;overflow:hidden}
+/* Fade the two letterboxed edges without enlarging and blurring the illustration. */
+.gate-arrival .gate-artwork{position:absolute;inset:0;margin:auto;width:min(100%,100dvh * 2 / 3);height:fit-content}
+.gate-arrival .gate-art-picture{height:auto}
+.gate-arrival .gate-artwork:after{background:linear-gradient(#233951,transparent 10%,transparent 82%,#233951)}
+@media(min-aspect-ratio:2/3){
+ .gate-arrival .gate-artwork:after{background:linear-gradient(90deg,#233951,transparent 8%,transparent 92%,#233951)}
+}
+.gate-arrival-note{position:absolute;inset:auto 0 0;display:flex;align-items:center;flex-direction:column;gap:8px;color:#fff6e5;text-align:center;padding:42px 18px calc(98px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#192f48f2 30%)}
+.gate-arrival-note strong{font-size:22px}
+.gate-arrival-note span{font-size:13px;line-height:1.5}
+.gate-load-progress{width:min(210px,62vw);height:5px;margin-top:5px;overflow:hidden;border-radius:5px;background:#fff6e540}
+.gate-load-progress i{display:block;height:100%;border-radius:inherit;background:#ffdf97}
+.gate-skip{position:absolute;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));min-height:44px;padding:8px 15px;border:1px solid #e1c99b99;border-radius:30px;color:#ffeac9;background:#233951;font-size:13px}
+@media(orientation:landscape) and (max-height:500px){
+ #root .gate-arrival .gate-arrival-note{bottom:0;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:365px){
+ #root .phone-shell.gate-entry .gate-invitation h1{line-height:1.25;margin:0;font-size:20px}
+ #root .phone-shell.gate-entry .gate-invitation-copy{margin-top:3px;line-height:1.25}
+ #root .phone-shell.gate-entry .gate-journey{margin:6px 0}
+ .gate-invitation input{height:44px;padding:8px 12px}
+ .gate-invitation label{font-size:12px;margin-bottom:4px}
+ #root .phone-shell.gate-entry .gate-invitation :is(.gate-entry-tip,.gate-entry-fineprint){margin-top:5px;line-height:1.25;font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .gate-arrival.is-travelling{animation:gate-reveal 1.8s ease-in both}
+ .gate-arrival.is-travelling .gate-artwork{animation:gate-through 1.8s cubic-bezier(.44,0,.55,1) both;transform-origin:50% 61%}
+ .gate-arrival.is-travelling .gate-arrival-note{animation:gate-copy-away 1.4s ease both}
+ .gate-load-progress i{transition:width .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.gate-snow{display:none}}
+@keyframes gate-through{70%{transform:scale(1.65)}100%{transform:scale(2.1)}}
+@keyframes gate-reveal{55%{opacity:1}100%{opacity:0}}
+@keyframes gate-copy-away{50%{opacity:1}100%{opacity:0;transform:translateY(10px)}}

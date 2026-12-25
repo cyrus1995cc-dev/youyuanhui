@@ -1,0 +1,137 @@
+#root .village-shell .polished-game.game-spot .game-score {
+  margin: 5px 2px 3px;
+  padding-block: 4px;
+}
+
+/* Reserve two equal 12:7 paintings and their captions inside the measured stage. */
+#root .village-shell .polished-game.game-spot .game-stage {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  container-type: size;
+}
+
+#root .village-shell .polished-game.game-spot .spot-board {
+  --gap: 8px;
+  --label: 26px;
+  --tools: 44px;
+  --frame: 4px;
+  --image-height: calc((100cqh - var(--tools)) / 2 - var(--gap) - var(--label) - var(--frame));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  width: min(100%, calc(var(--image-height) * 12 / 7 + var(--frame)));
+  max-width: none;
+}
+
+#root .village-shell .game-spot .spot-toolbar {
+  grid-column: 1 / -1;
+  gap: 6px;
+  min-height: var(--tools);
+  height: var(--tools);
+  flex-wrap: nowrap;
+  padding: 0;
+}
+
+#root .village-shell .game-spot .spot-toolbar > span {
+  flex: 1;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 4px #091a28;
+}
+
+#root .village-shell .game-spot .spot-toolbar button {
+  flex: none;
+  height: var(--tools);
+  width: auto;
+  min-width: 68px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#root .village-shell .game-spot .spot-toolbar button:disabled {
+  opacity: .6;
+}
+
+#root .village-shell .polished-game.game-spot .spot-picture-frame {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+#root .village-shell .polished-game.game-spot .picture-label {
+  height: var(--label);
+  margin: 0;
+  padding: 0 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#root .village-shell .polished-game.game-spot .picture-label small {
+  font-size: 12px;
+  color: #ffe1a5;
+}
+
+#root .game-spot .spot-hint-ring {
+  animation: spot-hint-glow .7s ease-in-out infinite alternate;
+}
+
+@keyframes spot-hint-glow {
+  from { fill: #ffdf8d0a; }
+  to { fill: #ffdf8d50; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .game-spot .spot-hint-ring { animation: none; }
+}
+
+@media (max-height: 650px) {
+  #root .village-shell .polished-game.game-spot .game-footnote { display: none; }
+  #root .village-shell .polished-game.game-spot .spot-board {
+    --gap: 6px;
+    --label: 23px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #root .village-shell .minigame.standard-game.polished-game.game-spot {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  #root .village-shell .polished-game.game-spot .game-score {
+    flex-direction: row;
+    align-self: stretch;
+    align-items: center;
+    margin: 0 0 2px;
+    padding-block: 2px;
+  }
+  #root .village-shell .polished-game.game-spot .game-score b { font-size: 20px; }
+  #root .village-shell .polished-game.game-spot .game-progress { margin-bottom: 5px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px), (min-width: 900px) {
+  #root .village-shell .polished-game.game-spot .spot-board {
+    --image-height: calc(100cqh - var(--tools) - var(--gap) - var(--label) - var(--frame));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, calc(var(--image-height) * 24 / 7 + var(--gap) + 2 * var(--frame)));
+  }
+}
+
+@container (max-height: 390px) {
+  #root .village-shell .game-spot .spot-toolbar button {
+    min-width: 52px;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+}
+
+@container (max-width: 225px) {
+  #root .village-shell .polished-game.game-spot .picture-label {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+}

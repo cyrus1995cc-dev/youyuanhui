@@ -1,0 +1,64 @@
+/* Keep the illustration and its stamps together, even on a short phone. */
+.sheet.holiday-sheet{background:#fff6e5;padding:0 20px calc(23px + env(safe-area-inset-bottom));color:#24574d}
+.village-shell .sheet.holiday-sheet .sheet-toolbar{background:inherit}
+.holiday-sheet .modal-close:focus-visible{outline-color:#24574d;outline-offset:-2px}
+#root .holiday-sheet>.sheet-subtitle{margin:4px 0 18px;color:#626958}
+.holiday-collection{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.keepsake-heading,.puzzle-stamp-page .keepsake-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#24574d;font-size:15px;line-height:1.6;font-weight:600;margin-bottom:9px}
+.keepsake-heading b,.puzzle-stamp-page .keepsake-section-heading small{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:#825729}
+.holiday-collection .puzzle-board{display:block;aspect-ratio:auto;padding:5px;background:#d6ad68;border:1px solid #bc914d;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 2px #fff2d8}
+.puzzle-illustration{width:100%;height:auto;aspect-ratio:4/3;display:block;overflow:hidden;border-radius:7px}
+.puzzle-illustration .puzzle-piece{display:inline;isolation:auto;overflow:visible}
+.puzzle-tools{display:flex;gap:8px;margin-top:10px}
+.puzzle-tools button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:44px;padding:6px;border:1px solid #dbc7a3;border-radius:12px;font-size:13px;background:#fffaf0;color:#24574d}
+.puzzle-tools button[aria-pressed=true]{background:#24574d;color:#fff6e5;border-color:#24574d}
+.keepsake-caption{font-size:12px;text-align:center;line-height:1.6;color:#705731;margin-top:8px}
+.puzzle-progress{display:flex;gap:5px;margin-bottom:9px}
+.puzzle-progress>span{flex:1;height:5px;border-radius:5px;background:#dfd4be}
+.puzzle-progress>.filled{background:#24574d}
+.is-complete .puzzle-progress>.filled{background:#b5833f}
+.puzzle-record>.gift-catalog{color:#24574d;margin-top:14px;padding-top:4px}
+.puzzle-record>.gift-catalog summary{font-size:14px}
+.puzzle-record .gift-catalog :is(p,small,.sold-out){font-size:12px;color:#665e4d}
+.puzzle-record .gift-catalog>div{font-size:13px;overflow-wrap:anywhere}
+.puzzle-record .gift-catalog summary:focus-visible{outline:2px solid #24574d;outline-offset:2px}
+@media(min-width:640px),(orientation:landscape) and (min-width:550px){
+ .holiday-collection{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+}
+@media(max-width:360px),(orientation:landscape) and (max-height:500px){
+ .puzzle-tools button{font-size:12px;padding:6px 2px;gap:4px}
+ #root .holiday-sheet>.sheet-subtitle{font-size:13px;margin-bottom:12px}
+}
+.puzzle-viewer{position:fixed;inset:0;z-index:60;background:#153c36fa;color:#fff6e5;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 0 calc(25px + env(safe-area-inset-bottom))}
+.puzzle-viewer-header{display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:15px}
+.puzzle-viewer-header>span{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;letter-spacing:1px}
+.puzzle-viewer-header small{display:block;font:12px var(--ui-font),sans-serif;letter-spacing:.6px;color:#c7c8b6;margin-top:9px}
+.puzzle-viewer-header .icon-button{color:#f6e7c8}
+.puzzle-zoom-scroll{flex:1;min-height:0;min-width:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;padding:12px 0}
+.puzzle-zoom-art:not(.is-zoomed),.puzzle-zoom-art:not(.is-zoomed) .puzzle-illustration{height:100%}
+.puzzle-zoom-art{width:min(78vw,680px);max-width:100%;margin:0 auto;padding:0 12px}.puzzle-zoom-art.is-zoomed{width:min(140vw,1120px);max-width:none}
+.puzzle-viewer-footer{text-align:center;padding:0 20px}
+.puzzle-viewer-footer-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.puzzle-viewer-footer button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;min-height:44px;background:#fff6e5;color:#24574d;border-radius:12px;font-size:13px}
+.puzzle-viewer-footer button:disabled{opacity:.65}
+.puzzle-download-notice{color:#f0e0bd!important;margin:8px 0 0!important}
+.puzzle-viewer-footer p{font-size:12px;color:#dce9e1;line-height:1.8;margin-top:14px}
+@media (orientation:landscape) and (max-height:500px){
+ .puzzle-viewer{display:grid;grid-template-columns:minmax(0,1fr) clamp(148px,27vw,230px);grid-template-rows:auto minmax(0,1fr);padding:calc(4px + env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+ .puzzle-viewer .puzzle-viewer-header{grid-column:1/-1;padding:0 0 0 12px;min-height:44px}
+ .puzzle-viewer-header>span{font-size:17px}
+ .puzzle-viewer-header small{display:inline;margin:0 0 0 12px}
+ .puzzle-viewer .puzzle-viewer-footer{align-self:center;padding:0 6px;max-height:100%;overflow:auto}
+ .puzzle-viewer-footer-actions{flex-direction:column}
+ .puzzle-viewer-footer button{width:min(100%,170px);padding:8px 4px}
+ .puzzle-zoom-scroll{padding:4px 0}
+}
+.result-fragment{width:196px;height:155px;margin:0 auto 21px;filter:drop-shadow(0 5px 4px #47371d33)}
+.result-fragment .puzzle-fragment-art{display:block;width:100%;height:100%;overflow:visible}
+.result-fragment>span{bottom:-4px;right:0}
+.result-modal .result-pieces{gap:10px;margin:17px 0}
+.result-modal .result-pieces>span{position:relative;display:flex;align-items:center;justify-content:center;width:58px;height:48px;overflow:visible;border:0;background:transparent;border-radius:0;box-shadow:none;color:#b8ad8e}
+.result-pieces .puzzle-fragment-art{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 1px #77603940)}
+.result-modal .result-pieces .got>svg.piece-check{position:absolute;width:14px;height:14px;padding:2px;right:0;bottom:-2px;background:#f5e9ca;color:#587357;border-radius:50%}
+.result-modal .result-pieces .just-earned{filter:drop-shadow(0 0 3px #ad813a99)}
+@media(max-height:720px){.result-fragment{width:155px;height:123px;margin-bottom:15px}}

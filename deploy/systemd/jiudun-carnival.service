@@ -1,0 +1,20 @@
+[Unit]
+Description=Jiudun Christmas Carnival
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/jiudun-carnival/runtime
+ExecStart=/usr/bin/env node scripts/start-all.mjs --production
+Restart=on-failure
+RestartSec=5
+User=jiudun-carnival
+Group=jiudun-carnival
+NoNewPrivileges=true
+PrivateTmp=true
+KillMode=mixed
+TimeoutStopSec=20s
+
+[Install]
+WantedBy=multi-user.target

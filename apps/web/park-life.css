@@ -1,0 +1,101 @@
+/* Keep location, live count and the manual camera controls out of the play area. */
+.village-shell {
+  --park-pine:#24574d;
+  --park-gold:#d6ad68;
+  --park-paper:#fff6e5;
+  --park-edge:18px;
+  --park-tools-top:calc(74px + env(safe-area-inset-top));
+}
+#root .village-shell .world-vignette {
+  background:linear-gradient(#10293ed6,#122b40b8 calc(51px + env(safe-area-inset-top)),transparent calc(141px + env(safe-area-inset-top)),transparent 93%,#162e4526);
+}
+#root .village-shell .village-header {
+  top:calc(14px + env(safe-area-inset-top));left:var(--park-edge);right:var(--park-edge);
+  pointer-events:none;align-items:flex-start;color:var(--park-paper);text-shadow:0 1px 3px #152b35;
+}
+#root .village-shell .village-header h1 {margin:0;font-size:19px;line-height:1.4;white-space:nowrap}
+.village-header .park-heading {min-width:0;max-width:calc(100% - 140px)}
+.park-presence,.park-presence>span {display:flex;align-items:center;gap:7px}
+.park-presence {margin-top:2px;gap:12px;color:#fff4dc;font-size:12px;font-weight:500;line-height:18px}
+.park-presence>span {white-space:nowrap}
+.park-presence .live-dot {width:6px;height:6px;border-radius:50%;background:#b8efb4;box-shadow:none}
+.park-presence .waiting {background:#ffbc60}
+#root .village-shell .village-header>.round-button {pointer-events:auto;min-width:44px;height:44px}
+.village-shell .park-audio-buttons{top:calc(14px + env(safe-area-inset-top));right:calc(var(--park-edge) + 47px);gap:3px}
+.village-shell .park-audio-buttons .round-button{width:44px;min-width:44px;height:44px}
+.village-shell :is(.mini-map-tools,.photo-shortcut) {
+  position:absolute;top:var(--park-tools-top);display:flex;align-items:center;min-height:44px;
+  background:#fff3ddf7;box-shadow:0 3px 12px #142b4638;border:1px solid #dfc798;
+  color:var(--park-pine);border-radius:14px;
+}
+.village-shell .photo-shortcut {left:var(--park-edge);gap:7px;padding:0 14px;font-size:13px;font-weight:600}
+.photo-shortcut svg {color:#87622c}
+.village-shell .mini-map-tools {right:var(--park-edge);z-index:5}
+.mini-map-tools .view-presets {display:flex}
+.mini-map-tools button {
+  min-width:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;
+  background:transparent;color:inherit;font-size:12px;font-weight:600;touch-action:manipulation;position:relative;isolation:isolate;
+}
+.mini-map-tools .mini-map-toggle {width:78px;gap:5px;border-left:1px solid #dfcfb4}
+.mini-map-tools button::before {content:"";position:absolute;inset:5px 3px;z-index:-1;border-radius:9px}
+.mini-map-tools button:active::before {background:#edd7ac}
+.mini-map-tools .view-presets button[aria-pressed=true] {color:var(--park-paper)}
+.mini-map-tools .view-presets button[aria-pressed=true]::before {background:var(--park-pine)}
+.mini-map-tools .mini-map-preview {
+  position:absolute;right:-1px;top:calc(100% + 6px);width:114px;background:var(--park-paper);
+  padding:4px;border-radius:12px;box-shadow:0 3px 12px #142b4638;pointer-events:none;
+}
+#root .village-shell :is(.mini-map-tools,.bottom-nav) button:focus-visible {outline:2px solid #8d5622;outline-offset:-3px;border-radius:12px}
+#root .village-shell :is(.photo-shortcut,.near-prompt,.featured-stall,.wayfinding button,.round-button):focus-visible {outline:3px solid #ffe3a3;outline-offset:2px;box-shadow:0 0 0 6px #163e40}
+@media (hover:hover){
+  .mini-map-tools button:hover::before,.village-shell .photo-shortcut:hover {background:#f5e1bd}
+  .village-shell .bottom-nav button:hover {color:#804127}
+}
+.overview-route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.overview-route>*{vector-effect:non-scaling-stroke}
+.wayfinding .route-summary{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.wayfinding .route-summary time{color:#ffdf9e;font-size:11px;flex:none;font-variant-numeric:tabular-nums}
+.wayfinding span>i[role=progressbar]{height:4px;border-radius:4px;background:#e6d3a540}
+.village-shell :is(.featured-stall,.near-prompt,.wayfinding)>span {min-width:0}
+.village-shell :is(.featured-stall,.near-prompt)>span {white-space:normal;overflow-wrap:anywhere}
+.village-shell :is(.featured-stall,.near-prompt) small {
+  display:block;white-space:normal;max-height:4.3em;overflow:hidden;line-height:1.4;
+  transition:max-height .18s ease,opacity .18s ease,margin .18s ease;
+}
+@media(max-width:899px){
+ .village-shell.is-walking :is(.featured-stall,.near-prompt) small{max-height:0;opacity:0;margin:0}
+ .village-shell.is-walking .wayfinding{min-height:55px}
+ .village-shell .bottom-nav button{font-size:12px;font-weight:550;min-height:48px}
+ .village-shell .near-prompt,.village-shell .featured-stall{min-height:56px}
+}
+/* A wide camera can put the player low in the centre at the south gate. */
+@media(orientation:portrait) and (max-width:490px){
+ #root .village-shell[data-view=far] :is(.near-prompt,.featured-stall,.wayfinding){max-width:calc(50% - 32px);gap:4px}
+ .village-shell[data-view=far] :is(.near-prompt,.featured-stall,.wayfinding)>svg:first-child{display:none}
+ #root .village-shell[data-view=far] :is(.near-prompt,.featured-stall)>span{font-size:13px}
+}
+@media(max-width:490px),(orientation:landscape) and (max-height:500px){
+ .wayfinding .route-summary{display:block;margin-bottom:5px}
+ .wayfinding .route-summary strong{margin:0;line-height:1.3;white-space:normal}
+ .wayfinding .route-summary time{display:block;line-height:1.3;margin-top:2px}
+}
+@media(max-width:360px){
+ .village-shell{--park-edge:14px;--park-tools-top:calc(66px + env(safe-area-inset-top))}
+ .village-shell[data-view=far] :is(.near-prompt,.featured-stall)>svg:last-child{display:none}
+ #root .village-shell .village-header h1{font-size:17px}
+ .park-presence {font-size:11px;gap:7px}
+ .mini-map-tools .mini-map-toggle {width:70px}
+ .mini-map-tools .mini-map-preview{width:96px}
+}
+@media(min-width:900px) and (min-height:501px){
+ .village-shell {--park-edge:var(--desktop-gutter,32px);--park-tools-top:98px}
+ #root .village-shell .village-header{top:26px}
+ #root .village-shell .village-header h1{font-size:25px}
+ #root .village-shell .world-vignette{background:linear-gradient(#142b40de,#122b409e 74px,transparent 185px,transparent 92%,#18334726)}
+ .village-shell .park-audio-buttons{top:26px;right:calc(var(--park-edge) + 50px)}
+ .park-presence{font-size:13px;gap:15px}
+ .mini-map-tools .mini-map-preview{width:130px}
+}
+@media(prefers-reduced-motion:reduce){
+ .village-shell :is(.featured-stall,.near-prompt) small,.village-shell .wayfinding span>i>b{transition:none}
+}

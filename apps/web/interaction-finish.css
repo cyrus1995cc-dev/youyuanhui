@@ -1,0 +1,57 @@
+/* Keep ambient guidance quiet; nearby actions are the warm focal point. */
+#root .village-shell .featured-stall{background:#243e4be8;color:#f5ecd8;border-color:#c7d2ce4d;box-shadow:0 3px 12px #10293726;border-radius:12px;padding:9px 11px;gap:9px}
+#root .village-shell .featured-stall>svg:first-child{color:#d5bd8e;width:17px;height:17px}
+#root .village-shell .featured-stall small{color:#ccd2c9;font-size:10px;letter-spacing:0}
+#root .village-shell .featured-stall>svg:last-child{color:#bdc9c9}
+#root .village-shell .featured-stall.collection-ready{border-color:#d5b77a88}
+#root .village-shell .near-prompt{background:linear-gradient(110deg,#fff6e5,#f3e5cb);border-color:#e8d1a5;box-shadow:0 4px 14px #0d283c35;padding:9px 13px;border-radius:17px;gap:10px;min-height:56px}
+#root .village-shell .near-prompt>svg:first-child{box-sizing:content-box;width:19px;height:19px;padding:9px;flex-shrink:0;background:#8a5042;color:#fff3d9;border:1px solid #a16a54;border-radius:50%;box-shadow:inset 0 1px #ffdfba40}
+#root .village-shell .near-prompt>svg:last-child{width:16px;flex-shrink:0;color:#8b7259}
+#root .village-shell .near-prompt>span{font-weight:600;color:#294f44;line-height:1.4;font-size:14px;text-align:left}
+#root .village-shell .near-prompt small{font-size:11px;font-weight:400;color:#6b5747;margin-top:2px}
+#root .village-shell .near-prompt:disabled{opacity:1;color:var(--park-pine);background:#e6eee1;border-color:#b3c8b7;box-shadow:0 3px 8px #0d283c20}
+#root .village-shell .near-prompt:disabled>svg:first-child{background:var(--park-pine);border-color:var(--park-pine)}
+#root .village-shell .attraction-prompt>svg:first-child{background:#8e7040;border-color:#ac8a4d}
+#root .village-shell .stage-wand-prompt{background:linear-gradient(125deg,#2c625a,#173f3d);border:1px solid #f6d486;box-shadow:0 4px 12px #172d4145,inset 0 0 0 2px #f5d79820}
+#root .village-shell .stage-wand-prompt>svg:first-child{display:block;background:#ffdf9a;color:#1d4940;border:0;padding:8px;width:21px;height:21px}
+#root .village-shell .stage-wand-prompt>span{font-size:15px;color:#fff3cb}
+#root .village-shell .stage-wand-prompt small{color:#f8e6c6}
+#root .village-shell .stage-wand-prompt:active{background:#133a35}
+@media(orientation:portrait) and (max-width:490px){
+ #root .village-shell[data-view=far] .near-prompt{padding-inline:10px}
+ #root .village-shell[data-view=far] .stage-wand-prompt{gap:8px}
+ #root .village-shell[data-view=far] .near-prompt small{font-size:11px;text-wrap:pretty}
+}
+@media(max-width:360px){
+ #root .village-shell[data-view=far] .stage-wand-prompt{gap:5px;padding-inline:7px}
+ #root .village-shell[data-view=far] .stage-wand-prompt>svg:first-child{padding:5px;width:18px;height:18px}
+ #root .village-shell :is(.near-prompt,.featured-stall)>svg:last-child{display:none}
+}
+#root .village-shell .resident-prompt>svg:first-child{background:#426a63;border-color:#69877a}
+#root .village-shell .wayfinding{background:#223b49e8;border-color:#b6c6c250;box-shadow:0 3px 12px #10293726;border-radius:12px}
+#root .village-shell .wayfinding strong{font-weight:550}
+#root .village-shell .wayfinding>svg{color:#e0bf84}
+#root .village-shell .wayfinding .icon-button{min-width:44px;min-height:44px}
+#root .village-shell .secret-message{width:fit-content;max-width:calc(100% - 36px);margin-inline:auto;font-size:12px;border:1px solid #b2c6bf40;border-radius:12px;background:#223d4bea;line-height:1.7;box-shadow:0 4px 16px #102b3c20}
+/* Match the contact moment to the reveal, instead of flashing a whole board. */
+#root .polished-game .memory-card.is-pairing .card-front{animation:pair-press .18s ease-out .10s both}
+#root .polished-game .memory-card .pair-check{box-sizing:content-box;background:#426b58;color:#fff3ca;padding:3px;border:1px solid #e3d3a0;border-radius:50%;animation:pair-seal .30s cubic-bezier(.2,.8,.3,1) both}
+.spot-found-mark>rect{animation:spot-ink-line .32s ease-out both}
+.spot-found-mark>g{animation:spot-check-in .22s ease-out .15s both;transform-box:fill-box;transform-origin:center}
+.spot-observations>.is-found{animation:observation-settle .3s ease-out}
+@keyframes pair-press{0%{filter:brightness(1)}40%{filter:brightness(1.13)}100%{filter:brightness(1)}}
+@keyframes pair-seal{0%{scale:1.5;opacity:0}65%{scale:.92;opacity:1}100%{scale:1;opacity:1}}
+@keyframes spot-ink-line{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes spot-check-in{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@keyframes observation-settle{0%{box-shadow:0 0 0 4px #e6c38255}100%{box-shadow:0 0 0 0 #e6c38200}}
+@media (orientation:landscape) and (max-height:500px){
+ #root .village-shell .near-prompt{min-height:52px;padding:7px 10px;gap:8px}
+ #root .village-shell .near-prompt>svg:first-child{padding:7px;width:17px;height:17px}
+ #root .village-shell .featured-stall{min-height:48px}
+ #root .village-shell .secret-message{right:auto;left:16px;max-width:calc(100% - 270px);font-size:11px}
+ #root .village-shell .near-prompt:is([data-skating],.stage-wand-prompt) small{display:block}
+
+}
+@media(prefers-reduced-motion:reduce){
+ #root .polished-game .memory-card.is-pairing .card-front,#root .polished-game .memory-card .pair-check,.spot-found-mark>rect,.spot-found-mark>g,.spot-observations>.is-found{animation:none}
+}

@@ -1,0 +1,37 @@
+.entry-recovery{padding:19px 16px;border:1px solid #d7cfb5;border-radius:15px;background:#f0eadb;text-align:center;color:#526550}
+.entry-recovery>svg{color:#a57c4f}.entry-recovery h2{font-size:19px;margin:8px 0}.entry-recovery p{font-size:12px;line-height:1.8;margin-bottom:16px}.entry-recovery .primary-button{width:100%;gap:8px}
+.entry-retry{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin:4px 0}
+.challenge-brief{padding:13px 14px;border:1px solid #d8cfb8;background:#efe9d9;border-radius:11px;text-align:left;margin-top:12px}
+.challenge-brief>div{display:flex;gap:12px;align-items:center}.challenge-brief span{display:flex;align-items:center;gap:5px;color:#8b7856;font-size:11px;white-space:nowrap}.challenge-brief strong{font-size:12px;line-height:1.7;color:#4a5f50}.challenge-brief p{font-size:11px;line-height:1.8;color:#7a7b64;margin-top:7px}
+.tour-guide .guide-tools{display:flex;align-items:center;gap:12px;margin:14px 0 0}
+.tour-guide .guide-tools button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:#f1ead8;color:var(--park-pine);font-size:13px;font-weight:600}
+.tour-guide .guide-tools svg{color:#876331}
+.guide-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 16px}
+.guide-progress-copy{flex:none;color:var(--park-pine)}
+.guide-progress-copy strong{font-size:15px;display:block;line-height:1.4}
+.guide-progress-copy small{display:block;color:#715d41;margin-top:4px}
+.guide-progress-copy>div{display:flex;gap:4px;margin-top:5px}
+.guide-progress-copy i{display:grid;place-items:center;width:20px;height:18px;background:#e9e1cf;color:#7b6b4a;border-radius:5px}
+.guide-progress-copy .is-earned{background:var(--park-pine);color:var(--park-paper)}
+.guide-next{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 13px;background:var(--park-pine);color:var(--park-paper);border-radius:13px;min-height:48px;text-align:left}
+.guide-next>span{font-size:13px;font-weight:600;line-height:1.35}
+.guide-next small{display:block;font-size:11px;color:#f8e7c8;font-weight:400;margin-top:2px}
+.guide-next>svg{flex-shrink:0;color:#ffdfa0}
+.tour-guide>.passport-souvenir{margin:0 0 16px}
+.tour-guide .stall-list{margin-bottom:20px}
+.guide-scenic-title{font-size:17px;color:var(--park-pine);margin:22px 0 12px}
+.landmark-shortcuts>button{min-width:0;gap:4px;text-align:left;line-height:1.5}
+.landmark-shortcuts>button>svg{flex-shrink:0}
+@media(max-width:540px){
+ .tour-guide .guide-tools button{flex:1;white-space:nowrap;padding:0 4px}
+}
+@media(max-width:360px){
+ .tour-guide .guide-tools{gap:6px;margin-top:10px}
+ .tour-guide .guide-tools button{font-size:12px}
+ .guide-progress{gap:8px;margin:10px 0 12px}
+ .guide-progress-copy strong{font-size:14px}
+ .guide-next{padding:7px 10px;gap:5px}
+ .guide-next>svg:first-child{display:none}
+ .challenge-brief{padding:11px}
+ .challenge-brief>div{gap:9px}
+}

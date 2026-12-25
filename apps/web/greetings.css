@@ -1,0 +1,203 @@
+.village-shell .greetings-overlay {
+  top: var(--greeting-top,0px);
+  bottom: auto;
+  height: var(--greeting-vh,100%);
+  padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));
+  align-items: center;
+  background: #19333b73;
+  z-index: 24;
+}
+
+.greeting-card {
+  --greeting-ink: #24574d;
+  --greeting-muted: #5d6657;
+  --greeting-paper: #fff6e5;
+  --greeting-rule: #d6ad68;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 14px 8px;
+  width: min(460px,100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 52px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #7b907c transparent;
+  touch-action: pan-y;
+  border-radius: 24px;
+  padding: 14px 22px 18px;
+  color: var(--greeting-ink);
+  background: var(--greeting-paper);
+  box-shadow: 0 12px 32px #14283140;
+  animation: rise .2s ease-out;
+}
+.greeting-card > * { grid-column: 1/-1; min-width: 0; }
+.greeting-card .greeting-close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  color: var(--greeting-ink);
+  background: #f3eddd;
+}
+.greeting-header { grid-column: 1; grid-row: 1; }
+.greeting-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 23px/1.4 "Songti SC",SimSun,serif;
+  letter-spacing: 1px;
+}
+.greeting-header svg { color: #936827; }
+.greeting-card h3 {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 600 14px/1.5 var(--ui-font),sans-serif;
+}
+.greeting-card h3::after { content:""; height:1px; flex:1; background:#e2ceaa; }
+.greeting-gestures h3 { margin-bottom: 8px; }
+.greeting-gesture-row,.greeting-presets {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+.greeting-gesture-row button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 4px 0 8px;
+  border: 1px solid #e1c595;
+  border-radius: 14px;
+  color: var(--greeting-ink);
+  background: linear-gradient(#f8e9c9,#fffdf6 80%);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.greeting-gesture-row button span {
+  display: block;
+  width: min(108%,92px);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  pointer-events: none;
+}
+.greeting-gestures p,.greeting-footnote {
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--greeting-muted);
+}
+.greeting-gestures p { margin-top: 8px; }
+.greeting-presets {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.greeting-presets button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 14px 14px 14px 5px;
+  color: var(--greeting-ink);
+  background: #e4ecdf;
+}
+.greeting-presets button:nth-of-type(even) { border-radius: 14px 14px 5px; }
+.greeting-presets button[data-greeting="heart"] { color:#8b4336; background:#f7e1d3; }
+.greeting-presets button[data-greeting="clap"] { color:#765119; background:#f6e7c6; }
+.greeting-presets strong { font-size: 14px; font-weight: 600; line-height: 1.5; }
+.greeting-compose-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  color: var(--greeting-paper);
+  background: var(--greeting-ink);
+  font-size: 14px;
+  text-align: left;
+}
+.greeting-compose-toggle svg:last-child { margin-left: auto; }
+.greeting-compose-toggle[aria-expanded="true"] { background:#e4ecdf; color:var(--greeting-ink); }
+.greeting-compose-toggle[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+.greeting-compose label { display: block; font-size: 13px; color: var(--greeting-ink); margin: 0 0 8px; }
+.greeting-input-row { display: flex; gap: 8px; }
+.greeting-input-row input {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #c8d3bc;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fffdf6;
+  font-size: 16px;
+  color: var(--greeting-ink);
+}
+.greeting-input-row input::placeholder { color:#686b5f; }
+.greeting-input-row button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--greeting-ink);
+  color: var(--greeting-paper);
+}
+.greeting-input-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--greeting-muted);
+  line-height: 1.5;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.greeting-input-meta .over-limit { color: #9c402f; }
+.greeting-card button:disabled { cursor: default; }
+.greeting-card button:focus-visible,.greeting-card input:focus-visible {
+  outline: 2px solid #90703d;
+  outline-offset: 2px;
+}
+@media (hover:hover) {
+  .greeting-card button:enabled:hover { box-shadow: inset 0 0 0 2px var(--greeting-rule); }
+}
+@media (max-width:360px), (max-height:640px) {
+  .greeting-card { gap: 10px 8px; padding: 10px 14px 14px; }
+  .greeting-header h2 { font-size: 21px; }
+  .greeting-presets button { min-height: 44px; padding: 6px; gap: 6px; }
+  .greeting-gesture-row button,.greeting-presets strong { font-size: 13px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  /* Keep actions and messages side by side under the shared close row. */
+  #root .village-shell .greeting-card .greeting-header { grid-row: 1; grid-column: 1/-1; padding-right: 52px; }
+  .greeting-gestures { grid-row: 2; grid-column: 1; align-self: center; }
+  .greeting-card h3 { font-size: 13px; }
+  #root .village-shell .greeting-card .greeting-presets button { min-height: 44px; padding: 6px; }
+  .greeting-gesture-row button span { width: min(100%,60px); }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:540px) {
+  #root .village-shell .greetings-overlay .greeting-card { grid-template-columns: minmax(0,1fr); }
+  #root .village-shell .greeting-card .greeting-presets { grid-column: 1; grid-row: 3; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .greeting-card { animation: none; }
+  .greeting-card button { transition: none; }
+}

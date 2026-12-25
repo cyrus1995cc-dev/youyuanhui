@@ -1,0 +1,199 @@
+/* Short, wide viewports get their own layout, including phones wider than 900px.
+   The body already owns the left/right notch insets; do not subtract them twice. */
+@media (orientation:landscape) and (max-height:500px) {
+ #root .phone-shell.village-shell{width:100%;max-width:none;border:0;box-shadow:none}
+ #root .village-shell .village-header{left:18px;right:18px;top:calc(8px + env(safe-area-inset-top));min-height:44px;pointer-events:none}
+ #root .village-shell .village-header>div{max-width:calc(100% - 150px)}
+ #root .village-shell .village-header h1{font-size:18px;letter-spacing:0;white-space:nowrap}
+ #root .village-shell .village-header>.round-button{pointer-events:auto;min-width:44px;height:44px}
+ #root .village-shell :is(.village-header h1 small,.map-objective,.area-chip,.demo-ribbon,.desktop-control-note,.control-note){display:none}
+ #root .village-shell .park-audio-buttons{top:calc(8px + env(safe-area-inset-top));right:65px;gap:3px}
+ .village-shell{--park-tools-top:calc(60px + env(safe-area-inset-top))}
+ .village-shell .mini-map-tools .mini-map-preview{top:0;right:calc(100% + 7px);width:min(27vh,104px)}
+ #root .village-shell .world-controls{display:block;left:20px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom))}
+ #root .village-shell .bottom-nav{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%);width:276px;height:58px;border-radius:16px}
+ #root .village-shell .bottom-nav button{min-height:44px;min-width:0;font-size:11px}
+ #root .village-shell .bottom-nav svg{width:20px;height:20px}
+ #root .village-shell :is(.near-prompt,.featured-stall,.wayfinding){left:auto;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));top:auto;transform:none;min-width:0;max-width:none;width:215px;min-height:48px;white-space:normal}
+ #root .village-shell :is(.near-prompt,.featured-stall,.wayfinding) small{display:none}
+ #root .village-shell :is(.near-prompt,.featured-stall) span{font-size:13px}
+ #root .village-shell .wayfinding strong{font-size:12px}
+ #root .village-shell .world-vignette{background:linear-gradient(#132c42cf,#152f42ab 45px,transparent 105px,transparent 82%,#253c4b50)}
+ #root .village-shell .toast{top:calc(87px + env(safe-area-inset-top));max-width:50%;font-size:12px;padding:9px 14px}
+ #root .village-shell .secret-message{bottom:calc(78px + env(safe-area-inset-bottom));max-width:46%;font-size:12px}
+ #root .village-shell .touch-instructions{display:inline}
+ #root .village-shell .pc-instructions{display:none}
+
+ /* Invitation: illustration and a scrollable ticket, both visible on arrival. */
+ #root .phone-shell.gate-entry{height:var(--game-height);min-height:0;display:grid;grid-template-columns:minmax(0,calc((var(--game-height) - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3)) minmax(285px,400px);grid-template-rows:minmax(0,1fr);gap:18px;justify-content:center;align-items:stretch;align-content:stretch;padding:calc(62px + env(safe-area-inset-top)) 20px calc(10px + env(safe-area-inset-bottom));overflow:hidden}
+ #root .gate-entry .gate-entry-header{left:20px;right:20px;top:calc(8px + env(safe-area-inset-top))}
+ #root .gate-entry .company-logo{width:154px}
+ #root .gate-entry>.gate-artwork{height:100%;min-height:0;margin:0;border-radius:17px;box-shadow:0 8px 30px #14293f45}
+ #root .gate-entry .gate-art-picture{width:100%;height:100%;object-fit:contain;mask-image:none;-webkit-mask-image:none}
+ #root .gate-entry .gate-invitation{width:100%;max-width:none;min-height:0;margin:0;padding:13px 20px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-block:12px;align-self:stretch}
+ #root .gate-entry .gate-invitation h1{font-size:22px;margin-top:5px}
+ #root .gate-entry .gate-invitation-copy{font-size:12px;margin-top:4px}
+ #root .gate-entry .gate-journey{margin:10px 0;gap:9px}
+ #root .gate-entry .gate-journey span{font-size:10px}
+ #root .gate-entry .gate-invitation input{min-height:44px;font-size:16px}
+ #root .gate-entry .gate-enter-button{margin-top:9px;min-height:44px;padding:10px}
+ #root .gate-entry .gate-entry-fineprint{margin-top:8px;font-size:10px}
+ #root .gate-entry .gate-entry-footer{display:none}
+ #root .gate-arrival-note{bottom:70px;gap:5px}
+ #root .gate-arrival-note strong{font-size:20px}
+ #root .gate-arrival .gate-skip{bottom:calc(12px + env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}
+
+ /* Panels retain one internal scroll area and an always reachable close row. */
+ #root .village-shell .overlay{padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));align-items:center}
+ #root .village-shell :is(.sheet,.sheet.holiday-sheet,.sheet.tour-guide){display:block;width:min(760px,100%);max-width:100%;max-height:100%;border-radius:20px;padding-bottom:18px}
+ #root .village-shell .sheet-toolbar{margin-bottom:3px;min-height:48px}
+ #root .village-shell .sheet-toolbar .sheet-handle{display:none}
+ #root .village-shell .sheet h2{font-size:22px}
+ #root .village-shell .sheet-subtitle{font-size:12px}
+ #root .village-shell .modal{max-width:min(560px,100%);max-height:100%}
+ #root .village-shell .npc-modal{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) 18px 34px 60px;column-gap:20px;width:min(680px,100%);max-width:100%;height:100%;min-height:0;padding:0 20px 10px;overflow:hidden}
+ #root .npc-modal .modal-toolbar{grid-column:1/-1;grid-row:1;min-height:44px;margin:0 -20px;padding:0 8px;background:transparent}
+ #root .npc-modal .npc-portrait{grid-column:1;grid-row:2;align-self:center;width:130px;height:130px;margin:0 auto}
+ #root .npc-modal .npc-portrait img{width:130px;height:130px}
+ #root .npc-modal>.eyebrow{grid-column:1;grid-row:3;font-size:8px;line-height:18px;letter-spacing:0;margin:0}
+ #root .npc-modal>h2{grid-column:1;grid-row:4;align-self:center;font-size:17px;line-height:1.5;letter-spacing:0;margin:0}
+ #root .npc-modal .npc-details{grid-column:2;grid-row:2/5;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px;scrollbar-width:thin}
+ #root .npc-modal .npc-intro{margin-top:0!important;padding:12px 14px;font-size:13px!important;line-height:1.75!important}
+ #root .npc-modal .dialogue-prize{padding:12px 0;font-size:11px;margin:0}
+ #root .npc-modal .npc-actions{grid-column:1/-1;grid-row:5;position:static;display:flex;flex-direction:row;align-items:center;gap:14px;margin:0;padding:7px 0 0;min-height:0}
+ #root .npc-modal .npc-actions .primary-button{flex:1;min-width:0;margin:0;min-height:44px;padding:10px}
+ #root .npc-modal .npc-actions .text-button{flex:0 0 112px;min-height:44px}
+ #root .village-shell .resident-conversation{width:min(680px,100%);max-height:100%;padding:0 22px 14px;border-radius:20px}
+ #root .village-shell .resident-conversation>header{position:sticky;top:0;z-index:8;min-height:92px;margin:0 -22px 14px;padding:10px 65px 10px 18px;background:#fbf3e4;border-radius:20px 20px 0 0}
+ #root .village-shell .resident-conversation>header:before{display:none}
+ #root .village-shell .resident-close{right:10px;top:10px}
+ #root .village-shell .resident-portrait{width:64px;height:72px}
+ #root .village-shell .resident-portrait img{width:76px;height:76px}
+ #root .village-shell .resident-line{margin-top:8px}
+ #root .village-shell .resident-answers button{min-height:44px}
+ #root .village-shell .greeting-card{width:min(720px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px;padding:8px 20px 14px;border-radius:22px}
+ #root .village-shell .greeting-close{position:sticky;top:0;right:auto;grid-column:1/-1;grid-row:1;justify-self:end;z-index:8;align-self:start;background:#f3eddd}
+ #root .village-shell .greeting-postmark{display:none}
+ #root .village-shell .greeting-header{grid-column:1;grid-row:2;margin:0;align-self:center}
+ #root .village-shell .greeting-header h2{font-size:22px;line-height:1.5}
+ #root .village-shell .greeting-presets{grid-column:2;grid-row:2;gap:8px}
+ #root .village-shell .greeting-presets button{padding:9px 7px;min-height:60px;gap:5px}
+ #root .village-shell .greeting-presets strong{font-size:12px}
+ #root .village-shell .greeting-presets small{font-size:9px;white-space:normal}
+ #root .village-shell .greeting-compose-toggle{grid-column:1/-1;margin-top:0;min-height:44px}
+ #root .village-shell .greeting-compose{grid-column:1/-1;padding-top:0}
+ #root .village-shell .greeting-footnote{grid-column:1/-1;margin:0}
+
+ /* Shared game rail: a 44px top bar, progress/instructions at the left,
+    remaining height reserved for the actual playfield. No full-page scrolling. */
+ #root .village-shell .minigame:is(.standard-game.polished-game,.gift-game){inset:0;left:0;transform:none;width:100%;height:100%;max-width:none;border:0;border-radius:0;box-shadow:none;--game-height:100dvh}
+ #root .village-shell .minigame.standard-game.polished-game{display:grid;grid-template-columns:142px minmax(0,1fr);grid-template-rows:44px auto 3px minmax(0,1fr);gap:8px 16px;padding:calc(6px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom));overflow:hidden}
+ #root .village-shell .polished-game .game-header{grid-column:1/-1;grid-row:1;min-height:44px;margin:0;gap:8px}
+ #root .village-shell .polished-game .game-header>span:not(.timer){text-align:left;font-size:13px}
+ #root .village-shell .polished-game .game-heading{display:none}
+ #root .village-shell .polished-game .game-score{grid-column:1;grid-row:2;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:12px 0 4px;font-size:12px}
+ #root .village-shell .polished-game .game-score>span:first-child{line-height:1.7}
+ #root .village-shell .polished-game .game-score b{font-size:30px;margin-left:5px}
+ #root .village-shell .polished-game .game-score>span:last-child{font-size:11px;white-space:normal}
+ #root .village-shell .polished-game .game-progress{grid-column:1;grid-row:3;height:3px;margin:0}
+ #root .village-shell .polished-game .game-footnote{grid-column:1;grid-row:4;align-self:start;font-size:12px;line-height:1.8;text-align:left;padding:6px 0 0;overflow-y:auto;max-height:100%;min-height:0}
+ #root .village-shell .polished-game .game-stage{grid-column:2;grid-row:2/5;min-height:0;min-width:0;height:auto;flex:none;container-type:size;align-items:center;justify-content:center}
+ #root .village-shell .mini-ready-cover{gap:7px;padding:12px;overflow-y:auto}
+ #root .village-shell .mini-ready-cover>b{font-size:54px;height:58px}
+ #root .village-shell .mini-ready-cover>p{font-size:13px;line-height:1.5}
+ #root .village-shell .mini-ready-cover .ready-skip{margin-top:0}
+ #root .village-shell .game-cover{overflow-y:auto;padding:12px}
+
+ /* Gift catch keeps its 4:5 field, with both thumb buttons beside the basket. */
+ #root .village-shell .minigame.gift-game{display:grid;grid-template-columns:minmax(130px,1fr) auto minmax(130px,1fr);grid-template-rows:44px auto 3px minmax(0,1fr);gap:8px 18px;padding:calc(6px + env(safe-area-inset-top)) 16px calc(8px + env(safe-area-inset-bottom))}
+ #root .village-shell .gift-game .gift-header{grid-column:1/-1;grid-row:1;min-height:44px}
+ #root .village-shell .gift-game .gift-header p{display:none}
+ #root .village-shell .gift-game .gift-header h1{font-size:18px}
+ #root .village-shell .gift-game .gift-scorebar{grid-column:1;grid-row:2;flex-direction:column;align-items:flex-start;gap:10px;margin:12px 0 2px}
+ #root .village-shell .gift-game .gift-scorebar>span{font-size:12px;flex-wrap:wrap}
+ #root .village-shell .gift-game .gift-meter{grid-column:1;grid-row:3;margin:0}
+ #root .village-shell .gift-game .gift-legend{grid-column:3;grid-row:2/4;flex-direction:column;gap:12px;align-items:flex-start;margin:12px 0 0}
+ #root .village-shell .gift-game .gift-legend>span{font-size:12px}
+ #root .village-shell .gift-game .gift-legend>i{display:none}
+ #root .village-shell .gift-game .gift-bottom-note{grid-column:1;grid-row:4;font-size:12px;line-height:1.8;text-align:left;margin:8px 0 0}
+ #root .village-shell .gift-game .gift-stage{grid-column:2;grid-row:2/5;align-self:center;justify-self:center;width:calc((var(--game-height) - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8);height:auto;max-width:100%;aspect-ratio:4/5}
+ #root .village-shell .gift-game .gift-controls{display:contents}
+ #root .village-shell .gift-game .gift-controls>span{grid-column:3;grid-row:4;align-self:start;line-height:1.7;gap:5px;align-items:flex-start;font-size:12px;margin-top:8px;pointer-events:none}
+ #root .village-shell .gift-game .gift-controls button{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));width:76px;height:60px}
+ #root .village-shell .gift-game .gift-controls button:first-child{left:calc((100% - (var(--game-height) - 66px) * .8) / 4 - 38px)}
+ #root .village-shell .gift-game .gift-controls button:last-child{right:calc((100% - (var(--game-height) - 66px) * .8) / 4 - 38px)}
+ #root .village-shell .gift-stage-cover{gap:8px;padding:12px;overflow-y:auto}
+ #root .village-shell .gift-countdown{font-size:58px}
+ #root .village-shell .gift-stage-cover p{font-size:11px;line-height:1.6}
+
+ /* Spot: paired paintings, synchronized pan/zoom; the SVG remains 12:7. */
+ #root .village-shell .polished-game .spot-board{width:min(100%,calc((100cqh - 106px) * 3.4286));max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;align-content:center}
+ #root .village-shell .polished-game .spot-toolbar{grid-column:1/-1;min-height:44px;height:44px;padding:0;flex-wrap:nowrap}
+ #root .village-shell .polished-game .spot-toolbar>span{flex:1;font-size:12px}
+ #root .village-shell .polished-game .spot-toolbar button{flex:0 0 auto;width:auto;min-width:70px;height:44px;padding:6px}
+ #root .village-shell .polished-game .spot-picture-frame{margin:0;padding:0 0 3px;min-width:0}
+ #root .village-shell .polished-game .picture-label{font-size:11px;height:25px;padding:0 6px;white-space:nowrap}
+ #root .village-shell .polished-game .picture-label small{font-size:11px}
+ #root .village-shell .polished-game .spot-observations{grid-column:1/-1;min-height:24px}
+ #root .village-shell .polished-game .spot-observations>small{font-size:11px;line-height:1.4}
+
+ /* Memory: 16 large cards on a table, collection shelf beside the board. */
+ #root .village-shell .polished-game.game-memory .crafted-scene{width:100%;height:100%;max-width:720px;aspect-ratio:auto;background-size:cover;display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:minmax(0,1fr);gap:14px;padding:14px}
+ #root .village-shell .polished-game .memory-board{position:static;grid-column:1;grid-row:1;align-self:center;justify-self:center;width:min(100%,calc(100cqh - 28px));height:auto;aspect-ratio:1;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+ #root .village-shell .polished-game .memory-table-caption{position:static;grid-column:2;grid-row:1;align-self:start;width:100%;height:auto;padding:10px 8px;flex-direction:column;gap:8px;text-align:center}
+ #root .village-shell .polished-game .memory-table-caption>span{font-size:12px;line-height:1.6;letter-spacing:0}
+ #root .village-shell .polished-game .memory-table-caption>b>small{display:inline!important;font-size:11px}
+ #root .village-shell .polished-game .memory-shelf{position:static;grid-column:2;grid-row:1;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);height:calc(100% - 104px);min-height:110px;width:100%;gap:4px;border:0;background:none}
+ #root .village-shell .polished-game .memory-shelf>span{width:100%;height:100%;min-height:0}
+ #root .village-shell .polished-game .memory-shelf img{max-height:45px}
+ #root .village-shell .polished-game .memory-table-note{display:none}
+ #root .village-shell .polished-game .memory-card{min-width:44px;min-height:44px}
+
+ /* Runner: movement at the left, jump/roll at the right, track in between. */
+ #root .village-shell .game-runner .courier-board.runner-rebuilt{display:grid;width:100%;height:100%;max-width:none;grid-template-columns:64px minmax(0,1fr) 64px;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding:8px;border:0;background:none;box-shadow:none}
+ #root .village-shell .runner-rebuilt .runner-stage{grid-column:2;grid-row:1/3;width:100%;height:100%;min-height:0;border-radius:14px;border:1px solid #dac9a14d}
+ #root .village-shell .runner-rebuilt .runner-four-controls{display:contents}
+ #root .village-shell .runner-rebuilt .runner-four-controls button{width:64px;height:64px;min-height:44px;align-self:center;flex-direction:column;gap:3px;padding:4px}
+ #root .village-shell .runner-four-controls button:nth-child(1){grid-column:1;grid-row:1}
+ #root .village-shell .runner-four-controls button:nth-child(4){grid-column:1;grid-row:2}
+ #root .village-shell .runner-four-controls button:nth-child(2){grid-column:3;grid-row:1}
+ #root .village-shell .runner-four-controls button:nth-child(3){grid-column:3;grid-row:2}
+ #root .village-shell .runner-journey{display:none}
+ #root .village-shell .runner-cue{font-size:11px;padding:5px 9px}
+
+ /* Jumper keeps the authored 4:3 canvas beside the two controls. */
+ #root .village-shell .game-pack .jumper-board{display:grid;grid-template-columns:minmax(0,1fr) 110px;grid-template-rows:minmax(0,1fr);gap:12px;width:100%;height:100%;max-width:none;align-items:center}
+ #root .village-shell .game-pack .jumper-stage{justify-self:center;width:min(100%,calc(100cqh * 1.333333));height:auto;max-height:100%;aspect-ratio:4/3}
+ #root .village-shell .game-pack .jumper-stage canvas{object-fit:contain}
+ #root .village-shell .game-pack .runner-route{font-size:10px;padding:7px}
+
+ /* The painted booth, targets and throw trajectory share one 4:5 rectangle. */
+ #root .village-shell .polished-game.game-snow .snow-gallery{width:calc(100cqh * .8);height:100%;max-width:100%;max-height:none;aspect-ratio:4/5;background-size:100% 100%}
+ #root .village-shell .game-snow .gallery-marquee>span{font-size:12px;letter-spacing:0}
+ #root .village-shell .game-snow .gallery-marquee{display:none}
+ #root .village-shell .game-snow .gallery-hud{left:4%;right:4%;top:78%;gap:0}
+ #root .village-shell .game-snow .gallery-streak{white-space:nowrap;min-height:17px}
+ #root .village-shell .game-snow .gallery-legend{display:none}
+ #root .village-shell .game-snow .gallery-hand-rig{width:34%;height:100%}
+ #root .village-shell .game-snow .gallery-round{font-size:9px;top:23.5%}
+ #root .village-shell .game-snow .gallery-streak{font-size:10px}
+ #root .village-shell .game-snow .gallery-legend{font-size:9px;gap:6px}
+}
+
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px) {
+ #root .village-shell .minigame.standard-game.polished-game{grid-template-columns:108px minmax(0,1fr);gap:7px 10px;padding-inline:10px}
+ #root .village-shell .polished-game .game-score{font-size:11px;gap:8px}
+ #root .village-shell .polished-game .game-footnote{font-size:11px}
+ #root .village-shell .polished-game.game-memory .crafted-scene{grid-template-columns:minmax(0,1fr) 82px;gap:10px;padding:10px}
+ #root .village-shell .polished-game .memory-board{width:min(100%,calc(100cqh - 20px));gap:4px}
+ #root .village-shell .polished-game .memory-table-caption{padding:7px 4px;gap:3px}
+ #root .village-shell .polished-game .memory-table-caption>span{font-size:11px}
+ #root .village-shell .polished-game .memory-shelf{height:calc(100% - 86px)}
+ #root .village-shell .game-runner .courier-board.runner-rebuilt{grid-template-columns:48px minmax(0,1fr) 48px;gap:7px;padding:0}
+ #root .village-shell .runner-rebuilt .runner-four-controls button{width:48px;height:58px}
+ #root .village-shell .game-pack .jumper-board{grid-template-columns:minmax(0,1fr) 86px;gap:8px}
+ #root .village-shell .bottom-nav{width:252px}
+ #root .village-shell :is(.near-prompt,.featured-stall,.wayfinding){width:190px;right:14px}
+ #root .phone-shell.gate-entry{grid-template-columns:minmax(0,calc((var(--game-height) - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3)) 285px;padding-inline:12px;gap:12px}
+ #root .gate-entry .gate-invitation{padding:10px 14px}
+}

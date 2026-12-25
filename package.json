@@ -1,0 +1,54 @@
+{
+  "name": "jiudun-christmas-carnival",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.18.0",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"pnpm dev:server\" \"pnpm dev:web\"",
+    "dev:web": "vite --host 0.0.0.0",
+    "dev:server": "tsx watch --env-file-if-exists=.env.local apps/server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx --env-file-if-exists=.env.local apps/server/index.ts",
+    "preview:share": "vite preview --config vite.preview.config.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "test:load": "tsx tests/remake-opening-pressure.mjs",
+    "test:load:steady": "tsx tests/remake-load.ts",
+    "package:assets": "node scripts/package-assets.mjs",
+    "start:all": "node scripts/start-all.mjs"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.26",
+    "@colyseus/schema": "5.0.43",
+    "@colyseus/sdk": "0.18.9",
+    "@colyseus/ws-transport": "0.18.4",
+    "@electric-sql/pglite": "^0.3.14",
+    "@fastify/cors": "11.4.0",
+    "express": "^5.1.0",
+    "fastify": "5.12.8",
+    "lucide-react": "1.68.0",
+    "pg": "8.23.1",
+    "phaser": "4.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "tsx": "4.23.15",
+    "vite": "8.3.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "concurrently": "^9.2.1",
+    "typescript": "7.0.2"
+  }
+}

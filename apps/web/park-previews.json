@@ -1,0 +1,735 @@
+{
+  "version": "1596c8922ff9",
+  "items": {
+    "ferris-wheel": {
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 320,
+      "url": "/assets/remake-v2/ferris-wheel.webp",
+      "frame": 0,
+      "width": 1254,
+      "height": 1254
+    },
+    "booth-2": {
+      "x": 322,
+      "y": 0,
+      "w": 250,
+      "h": 260,
+      "url": "/assets/remake-v2/booth-2.webp",
+      "frame": 0,
+      "width": 1127,
+      "height": 1171
+    },
+    "tree": {
+      "x": 574,
+      "y": 0,
+      "w": 191,
+      "h": 260,
+      "url": "/assets/remake-v2/tree.webp",
+      "frame": 0,
+      "width": 998,
+      "height": 1360
+    },
+    "castle": {
+      "x": 767,
+      "y": 0,
+      "w": 384,
+      "h": 208,
+      "url": "/assets/remake-v2/castle.webp",
+      "frame": 0,
+      "width": 1500,
+      "height": 814
+    },
+    "booth-1": {
+      "x": 1153,
+      "y": 0,
+      "w": 260,
+      "h": 205,
+      "url": "/assets/remake-v2/booth-1.webp",
+      "frame": 0,
+      "width": 1288,
+      "height": 1017
+    },
+    "ferris-cabin": {
+      "x": 1415,
+      "y": 0,
+      "w": 110,
+      "h": 200,
+      "url": "/assets/remake-v2/ferris-cabin.webp",
+      "frame": 0,
+      "width": 743,
+      "height": 1354
+    },
+    "carousel-horse": {
+      "x": 1527,
+      "y": 0,
+      "w": 192,
+      "h": 200,
+      "url": "/assets/remake-v2/carousel-horse.webp",
+      "frame": 0,
+      "width": 1143,
+      "height": 1192
+    },
+    "carousel-column": {
+      "x": 1721,
+      "y": 0,
+      "w": 28,
+      "h": 200,
+      "url": "/assets/remake-v2/carousel-column.webp",
+      "frame": 0,
+      "width": 113,
+      "height": 800
+    },
+    "stage": {
+      "x": 1751,
+      "y": 0,
+      "w": 260,
+      "h": 196,
+      "url": "/assets/remake-v2/stage.webp",
+      "frame": 0,
+      "width": 1354,
+      "height": 1019
+    },
+    "booth-0": {
+      "x": 0,
+      "y": 322,
+      "w": 260,
+      "h": 193,
+      "url": "/assets/remake-v2/booth-0.webp",
+      "frame": 0,
+      "width": 1434,
+      "height": 1065
+    },
+    "booth-4": {
+      "x": 262,
+      "y": 322,
+      "w": 260,
+      "h": 174,
+      "url": "/assets/remake-v2/booth-4.webp",
+      "frame": 0,
+      "width": 1417,
+      "height": 948
+    },
+    "winter-ice-rink": {
+      "x": 524,
+      "y": 322,
+      "w": 320,
+      "h": 164,
+      "url": "/assets/remake-v2/rink.webp",
+      "frame": 0,
+      "width": 1500,
+      "height": 770
+    },
+    "park-north-snow-mountains-v1": {
+      "x": 846,
+      "y": 322,
+      "w": 480,
+      "h": 160,
+      "url": "/assets/remake-v3/north-snow-mountains-v1.webp",
+      "frame": 0,
+      "width": 1920,
+      "height": 640
+    },
+    "costume-lantern-idle": {
+      "x": 1328,
+      "y": 322,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/lantern/idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-lantern-walk": {
+      "x": 1490,
+      "y": 322,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/lantern/walk.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-reindeer-idle": {
+      "x": 1652,
+      "y": 322,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/reindeer/idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-reindeer-walk": {
+      "x": 1814,
+      "y": 322,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/reindeer/walk.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-scholar-idle": {
+      "x": 0,
+      "y": 517,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/scholar/idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-scholar-walk": {
+      "x": 162,
+      "y": 517,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/scholar/walk.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-ribbon-idle": {
+      "x": 324,
+      "y": 517,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/ribbon/idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "costume-ribbon-walk": {
+      "x": 486,
+      "y": 517,
+      "w": 160,
+      "h": 160,
+      "url": "/assets/tonzong-outfits-v2/ribbon/walk.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 1024
+    },
+    "booth-5": {
+      "x": 648,
+      "y": 517,
+      "w": 260,
+      "h": 158,
+      "url": "/assets/remake-v2/booth-5.webp",
+      "frame": 0,
+      "width": 1500,
+      "height": 913
+    },
+    "ferris-stand": {
+      "x": 910,
+      "y": 517,
+      "w": 200,
+      "h": 156,
+      "url": "/assets/remake-v2/ferris-stand.webp",
+      "frame": 0,
+      "width": 1357,
+      "height": 1059
+    },
+    "booth-3": {
+      "x": 1112,
+      "y": 517,
+      "w": 260,
+      "h": 144,
+      "url": "/assets/remake-v2/booth-3.webp",
+      "frame": 0,
+      "width": 1500,
+      "height": 831
+    },
+    "park-station": {
+      "x": 1374,
+      "y": 517,
+      "w": 144,
+      "h": 131,
+      "url": "/assets/park-renewal-v13/station.webp",
+      "frame": 0,
+      "width": 640,
+      "height": 580
+    },
+    "ice-skating-girl": {
+      "x": 1520,
+      "y": 517,
+      "w": 240,
+      "h": 120,
+      "url": "/assets/ice-skating-v1/girl-skate.webp",
+      "frame": 256,
+      "width": 1536,
+      "height": 768
+    },
+    "ice-skating-skater": {
+      "x": 1762,
+      "y": 517,
+      "w": 240,
+      "h": 120,
+      "url": "/assets/ice-skating-v1/skater-skate.webp",
+      "frame": 256,
+      "width": 1536,
+      "height": 768
+    },
+    "costume-lantern-skate": {
+      "x": 0,
+      "y": 679,
+      "w": 240,
+      "h": 120,
+      "url": "/assets/tonzong-outfits-v2/lantern/skate.webp",
+      "frame": 256,
+      "width": 1536,
+      "height": 768
+    },
+    "costume-reindeer-skate": {
+      "x": 242,
+      "y": 679,
+      "w": 240,
+      "h": 120,
+      "url": "/assets/tonzong-outfits-v2/reindeer/skate.webp",
+      "frame": 256,
+      "width": 1536,
+      "height": 768
+    },
+    "costume-scholar-skate": {
+      "x": 484,
+      "y": 679,
+      "w": 240,
+      "h": 120,
+      "url": "/assets/tonzong-outfits-v2/scholar/skate.webp",
+      "frame": 256,
+      "width": 1536,
+      "height": 768
+    },
+    "costume-ribbon-skate": {
+      "x": 726,
+      "y": 679,
+      "w": 240,
+      "h": 120,
+      "url": "/assets/tonzong-outfits-v2/ribbon/skate.webp",
+      "frame": 256,
+      "width": 1536,
+      "height": 768
+    },
+    "bench": {
+      "x": 968,
+      "y": 679,
+      "w": 200,
+      "h": 116,
+      "url": "/assets/remake-v2/bench.webp",
+      "frame": 0,
+      "width": 800,
+      "height": 463
+    },
+    "resident-cast-elf-0": {
+      "x": 1170,
+      "y": 679,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/elf-0-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-elf-1": {
+      "x": 1352,
+      "y": 679,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/elf-1-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-elf-3": {
+      "x": 1534,
+      "y": 679,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/elf-3-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-elf-5": {
+      "x": 1716,
+      "y": 679,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/elf-5-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-ginger-0": {
+      "x": 0,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/ginger-0-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-ginger-1": {
+      "x": 182,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/ginger-1-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-ginger-7": {
+      "x": 364,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/ginger-7-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-ginger-8": {
+      "x": 546,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/ginger-8-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-ginger-11": {
+      "x": 728,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/ginger-11-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-ginger-13": {
+      "x": 910,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/ginger-13-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-girl-0": {
+      "x": 1092,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/girl-0-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-girl-2": {
+      "x": 1274,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/girl-2-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-girl-3": {
+      "x": 1456,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/girl-3-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-skater-0": {
+      "x": 1638,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/skater-0-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-reindeer-1": {
+      "x": 1820,
+      "y": 801,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/reindeer-1-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "resident-cast-reindeer-5": {
+      "x": 0,
+      "y": 911,
+      "w": 180,
+      "h": 108,
+      "url": "/assets/resident-cast-v2/reindeer-5-steps.webp",
+      "frame": 160,
+      "width": 800,
+      "height": 480
+    },
+    "carousel-canopy": {
+      "x": 182,
+      "y": 911,
+      "w": 200,
+      "h": 86,
+      "url": "/assets/remake-v2/carousel-canopy.webp",
+      "frame": 0,
+      "width": 1500,
+      "height": 643
+    },
+    "carousel-base": {
+      "x": 384,
+      "y": 911,
+      "w": 200,
+      "h": 61,
+      "url": "/assets/remake-v2/carousel-base.webp",
+      "frame": 0,
+      "width": 1500,
+      "height": 456
+    },
+    "npc-gift-host-idle": {
+      "x": 586,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/gift-host-v1/rongrong-idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-gift-host-wave": {
+      "x": 748,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/gift-host-v1/rongrong-wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-wangwang-idle": {
+      "x": 910,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/wangwang-idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-wangwang-wave": {
+      "x": 1072,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/wangwang-wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-lili-idle": {
+      "x": 1234,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/lili-idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-lili-wave": {
+      "x": 1396,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/lili-wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-achi-idle": {
+      "x": 1558,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/achi-idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-achi-wave": {
+      "x": 1720,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/achi-wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-bengbeng-idle": {
+      "x": 1882,
+      "y": 911,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/bengbeng-idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-bengbeng-wave": {
+      "x": 0,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/bengbeng-wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-tuantuan-idle": {
+      "x": 162,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/tuantuan-idle.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "npc-tuantuan-wave": {
+      "x": 324,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/stall-hosts-v1/tuantuan-wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "band-elf": {
+      "x": 486,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/park-renewal-v13/band-elf.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "band-ginger": {
+      "x": 648,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/park-renewal-v13/band-ginger.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "band-reindeer": {
+      "x": 810,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/park-renewal-v13/band-reindeer.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-lantern-wave": {
+      "x": 972,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/lantern/wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-lantern-cocoa": {
+      "x": 1134,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/lantern/cocoa.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-reindeer-wave": {
+      "x": 1296,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/reindeer/wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-reindeer-cocoa": {
+      "x": 1458,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/reindeer/cocoa.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-scholar-wave": {
+      "x": 1620,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/scholar/wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-scholar-cocoa": {
+      "x": 1782,
+      "y": 1021,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/scholar/cocoa.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-ribbon-wave": {
+      "x": 0,
+      "y": 1063,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/ribbon/wave.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    },
+    "costume-ribbon-cocoa": {
+      "x": 162,
+      "y": 1063,
+      "w": 160,
+      "h": 40,
+      "url": "/assets/tonzong-outfits-v2/ribbon/cocoa.webp",
+      "frame": 256,
+      "width": 1024,
+      "height": 256
+    }
+  }
+}

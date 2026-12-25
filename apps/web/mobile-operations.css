@@ -1,0 +1,139 @@
+/* Touch controls, bounded phone playfields, and panels that stay dismissible. */
+:root{--game-height:100vh;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports(height:100dvh){:root{--game-height:100dvh}}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.village-shell{min-height:0;height:var(--game-height)}
+.entry-top{padding-top:max(24px,env(safe-area-inset-top))}.entry-content{padding-bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px))}
+.village-shell img,.village-shell svg{ -webkit-user-drag:none }
+.village-shell > :is(.village-header,.park-audio-buttons,.mini-map-tools,.world-controls,.bottom-nav,
+ .featured-stall,.wayfinding,.near-prompt,.photo-shortcut,.desktop-control-note,.toast,.secret-message),
+.world,.joystick,.action-board,.parcel,.memory-board,.snow-grid{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.overlay{padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.modal{padding-top:0;max-height:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal-toolbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:flex-end;min-height:52px;margin:0 -25px 8px;padding:4px 9px;background:var(--cream);border-radius:22px 22px 0 0}
+.modal-toolbar .modal-close,.sheet-toolbar .modal-close{position:static;flex-shrink:0;background:transparent}
+.gift-lobby{overflow-y:auto}.gift-lobby .modal-toolbar,.gift-lobby .npc-actions{background:#fff5e4}
+.npc-actions{position:sticky;bottom:-23px;z-index:4;display:flex;flex-direction:column;gap:0;background:var(--cream);padding:12px 0 14px;margin:0 0 -10px;border-top:1px solid #e9ddc7}
+.npc-actions .text-button,.gift-lobby .npc-actions .text-button{min-height:44px;margin:0}
+.npc-details{position:relative;min-width:0}
+.sheet-overlay{padding:max(12px,env(safe-area-inset-top)) 0 0}
+.sheet,.sheet.holiday-sheet{padding-top:0;max-height:100%;overscroll-behavior:contain;scroll-padding-top:64px;-webkit-overflow-scrolling:touch}
+@media (forced-colors: none) {
+  :is(.sheet,.modal) {
+    --panel-scroll-thumb: color-mix(in srgb,var(--green) 68%,var(--paper));
+    scrollbar-width: thin;
+    scrollbar-color: var(--panel-scroll-thumb) transparent;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :is(.sheet,.modal) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    :is(.sheet,.modal)::-webkit-scrollbar { width: 10px; height: 10px; }
+    :is(.sheet,.modal)::-webkit-scrollbar-track,
+    :is(.sheet,.modal)::-webkit-scrollbar-corner { background: transparent; }
+    /* Keep the thumb below the rounded corners even when fully scrolled. */
+    :is(.sheet,.modal)::-webkit-scrollbar-track:vertical { margin-block: 16px; }
+    :is(.sheet,.modal)::-webkit-scrollbar-track:horizontal { margin-inline: 16px; }
+    :is(.sheet,.modal)::-webkit-scrollbar-button { display: none; }
+    :is(.sheet,.modal)::-webkit-scrollbar-thumb {
+      background: var(--panel-scroll-thumb) padding-box;
+      border: 2px solid transparent;
+      border-radius: 999px;
+    }
+    :is(.sheet,.modal)::-webkit-scrollbar-thumb:hover,
+    :is(.sheet,.modal)::-webkit-scrollbar-thumb:active { background-color: var(--green); }
+    /* Use the native drag target. Only the centre ornament has a fixed
+       size, so longer pages don't stretch the berries or the gold trim. */
+    .sheet.tour-guide::-webkit-scrollbar { width: 24px; }
+    .sheet.tour-guide::-webkit-scrollbar-track:vertical {
+      margin-block: 24px;
+      background: linear-gradient(#d8b779,#d8b779) center / 2px 100% no-repeat;
+    }
+    .sheet.tour-guide::-webkit-scrollbar-thumb:vertical {
+      min-height: 38px;
+      border: 0;
+      background:
+        url('./holly-scroll.webp') center / 18px 18px no-repeat,
+        radial-gradient(circle,#ffdd88 1px,#b98a42 2px 3px,transparent 3.5px) center top / 8px 8px no-repeat,
+        radial-gradient(circle,#ffdd88 1px,#b98a42 2px 3px,transparent 3.5px) center bottom / 8px 8px no-repeat,
+        linear-gradient(90deg,#c89e53 1px,var(--scroll-pine,#326653) 1px 5px,#c89e53 5px) center / 6px calc(100% - 8px) no-repeat;
+    }
+    .sheet.tour-guide::-webkit-scrollbar-thumb:vertical:is(:hover,:active) { --scroll-pine: #154232; }
+  }
+}
+.sheet-toolbar{position:sticky;top:0;z-index:8;min-height:52px;display:flex;align-items:center;justify-content:flex-end;margin:0 -25px 8px;padding:4px 9px;background:inherit;border-radius:25px 25px 0 0;touch-action:none}
+.sheet.holiday-sheet .sheet-toolbar{margin-left:-20px;margin-right:-20px;background:#fbf3e4}
+.sheet-toolbar .sheet-handle{position:absolute;left:50%;top:14px;transform:translateX(-50%);margin:0;width:38px;height:4px}
+.sheet.is-dragging{animation:none;transition:none;overflow-y:hidden}
+.sheet:not(.is-dragging){transition:transform .18s ease-out}
+.wayfinding .icon-button{width:44px;min-width:44px}
+.park-overview:not(.compact) .overview-pin{width:44px;height:44px;font-size:11px;border-width:3px}
+.park-overview:not(.compact) .landmark-pin{min-height:44px;min-width:44px;padding:6px;font-size:9px}
+.landmark-shortcuts>button{min-height:46px;font-size:11px}
+.gift-jump{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:11px 13px;margin:0 0 17px;border-radius:10px;background:#e9e9d7;color:#46624f;font-size:12px;text-align:left}
+.gift-jump>span{margin-left:auto}
+.redemption code{user-select:all;-webkit-user-select:all;-webkit-touch-callout:default}
+.copy-redemption{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:44px;padding:10px 17px;background:#d9e1cf;border:1px solid #c1cfb6;border-radius:9px;color:#456342;font-size:12px;margin-bottom:3px}
+.gift-result .copy-notice{min-height:18px;color:#647d58;font-size:10px;margin:2px 0 7px}
+.puzzle-viewer{overscroll-behavior:contain}.puzzle-zoom-scroll{scrollbar-width:thin}
+.puzzle-viewer-header,.puzzle-viewer-footer{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.standard-game{display:flex;flex-direction:column;overflow:hidden;padding-left:18px;padding-right:18px}
+.standard-game .game-header{flex-shrink:0;min-height:44px;margin:0 -6px}
+.standard-game .game-heading{flex-shrink:0;margin-top:5px}
+.standard-game .game-heading .eyebrow{display:none}
+.standard-game .game-heading h1{font-size:22px;line-height:1.5;margin:5px 0}
+.standard-game .game-heading>p:last-child{font-size:12px;line-height:1.7}
+.standard-game .game-score{flex-shrink:0;margin:14px 0 9px}
+.standard-game .game-progress{flex-shrink:0;margin-bottom:12px}
+.standard-game .game-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.standard-game .game-footnote{flex-shrink:0;padding:12px 0 0;line-height:1.6}
+.game-memory .memory-collection{max-width:min(100%,calc((var(--game-height) - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.06))}
+.game-spot .spot-board{width:min(100%,calc((var(--game-height) - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .85))}
+.game-spot .picture-label{font-size:11px;margin:6px 0}
+.game-runner .action-board{width:min(100%,calc((var(--game-height) - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8));max-height:100%;display:flex;flex-direction:column}
+.game-runner .action-board canvas{min-height:0;object-fit:contain;flex-shrink:1}
+.game-runner .action-buttons{padding:6px 9px;gap:10px;flex-shrink:0}
+.game-runner .action-buttons button{width:60px;min-width:44px;height:48px}
+.game-runner .action-buttons>span{font-size:10px;text-align:center;line-height:1.5}
+.game-direction{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.action-buttons .game-direction.is-held{background:#e5d2aa;box-shadow:inset 0 2px 3px #17333e33;transform:scale(.97)}
+.gift-game .gift-back{width:44px;height:44px}
+.gift-game .gift-controls button{width:60px;height:48px}
+.lane-position{display:flex;gap:5px;justify-content:center;margin-top:4px}
+.lane-position b{width:13px;height:4px;border-radius:3px;background:#8a998e66}.lane-position .is-current{background:#d2b66e}
+.memory-card:disabled{opacity:1;cursor:default}
+.snow-hit-feedback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 25px Georgia,serif;color:#f4d598;pointer-events:none;animation:snow-hit .4s ease-out}
+.snow-hit-feedback.is-bad{color:#ffb6a3}
+@keyframes snow-hit{from{opacity:1;transform:translateY(3px)}to{opacity:0;transform:translateY(-14px)}}
+.packing-board{width:100%;padding:0}
+.packing-board .parcel{touch-action:none;position:relative;z-index:2;margin:22px auto;width:125px;height:125px}
+.packing-board .parcel.is-dragging{z-index:5;box-shadow:0 12px 24px #0c202e55;cursor:grabbing}
+.packing-board .packing-hint{font-size:11px;min-height:20px;margin:11px 0 18px}
+.packing-box{touch-action:manipulation;min-width:0}.packing-box.drop-target{outline:3px solid #f2cd8d;outline-offset:3px;background:#fff3d4}
+.game-snow .snow-board{display:flex;flex-direction:column;width:100%;height:100%;max-height:450px;padding:3px 0 0}
+.game-snow .snow-grid{flex:1;min-height:0;grid-template-rows:repeat(3,minmax(50px,1fr));gap:8px 12px;padding:10px 0 14px}
+.game-snow .snow-hole{height:100%;max-height:90px;min-height:50px;align-self:center;padding:0;touch-action:manipulation}
+.game-snow .snow-legend{flex-shrink:0;padding-bottom:3px}
+.gift-game .gift-stage{width:min(100%,calc((var(--game-height) - 247px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8))}
+@media(max-height:720px){.gift-game .gift-stage{width:min(100%,calc((var(--game-height) - 252px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8))}}
+@media(max-width:500px){.admin-shell input,.admin-shell select{font-size:16px}}
+@media(max-width:360px){.sheet-toolbar{margin-left:-19px;margin-right:-19px}.standard-game{padding-left:15px;padding-right:15px}.standard-game .game-heading h1{font-size:20px}.standard-game .game-score>span:last-child{font-size:9px}}
+@media(max-height:650px){
+ .modal .ornament{width:55px;height:55px;margin-bottom:12px}.modal .welcome-steps{margin:16px 0}
+ .npc-modal .npc-portrait,.gift-lobby .npc-portrait{height:120px;margin-top:0}.npc-modal .npc-portrait img,.gift-lobby .npc-portrait img{width:120px;height:120px}
+ .npc-modal h2{font-size:21px}.npc-modal .eyebrow{margin-top:10px}.npc-intro{padding:11px 13px!important;font-size:11px!important}
+ .dialogue-prize{padding:12px 0}.gift-lobby .dialogue-prize{margin:8px 0}.gift-rules{margin:10px 0;padding:9px}
+ .standard-game .game-heading h1{font-size:20px;margin:3px 0}.standard-game .game-heading>p:last-child{font-size:11px}
+ .standard-game .game-score{margin-top:10px}.standard-game .game-progress{margin-bottom:9px}.standard-game .game-footnote{padding-top:8px}
+ .packing-board .parcel{width:96px;height:96px;margin:14px auto}.packing-board .parcel>svg{width:62px;height:62px}
+ .packing-board .packing-box{min-height:86px}.packing-board .packing-hint{margin-bottom:12px}
+ .game-snow .snowman{transform:scale(.8);transform-origin:center bottom}
+}
+@media(max-height:480px){.standard-game{overflow-y:auto}.standard-game .game-stage{flex:none;min-height:310px}.game-memory .memory-collection,.game-spot .spot-board,.game-runner .action-board{width:min(100%,260px);max-width:none}.game-snow .snow-board{min-height:310px}.sheet,.modal{max-height:100%}}
+/* Use the remaining play area, including wrapped headings, for a full-size
+   canvas plus a separate 60px thumb bar. Older engines retain the flex fallback. */
+@supports(height:1cqh){.game-runner .game-stage{container-type:size}.game-runner .action-board{width:min(100%,calc((100cqh - 60px) * .8));max-width:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){.sheet:not(.is-dragging){transition:none}.modal,.sheet,.snow-hit-feedback{animation:none}}
+.admin-shell .stock-warning{color:#80371e;background:#fff1d7;border:1px solid #dfba7c}
+.stock-warning strong{display:block;margin-bottom:3px;font-size:15px}

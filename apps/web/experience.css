@@ -1,0 +1,91 @@
+/* One quiet sans family across the park; hierarchy comes from weight and space. */
+:root{--ui-font:"Carnival Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-family:var(--ui-font);font-variant-numeric:tabular-nums}
+#root :is(h1,h2,h3,h4,p,span,strong,b,small,button,input,textarea,label,a,code,summary,div){font-family:var(--ui-font)!important}
+#root :is(h1,h2,h3){letter-spacing:0!important;font-style:normal;font-weight:650}
+#root .eyebrow{letter-spacing:.5px}
+.sheet>.eyebrow,.result-modal>.eyebrow,.game-heading>.eyebrow{display:none!important}
+#root .sheet h2{font-size:23px;line-height:1.45;margin-top:5px}
+#root .sheet-subtitle{font-size:14px;line-height:1.65;color:#657561;margin-top:8px}
+#root .sheet-footnote{font-size:12px;line-height:1.8;color:#657561}
+#root .help-copy{font-size:14px;line-height:1.9;color:#657561}
+#root .npc-intro{font-size:15px!important;line-height:1.85!important}
+#root .resident-dialogue :is(.resident-speech,.resident-reply){font-size:15px;line-height:1.8}
+#root .dialogue-prize{font-size:13px;line-height:1.6}
+#root .stall-copy strong{font-size:15px;font-weight:600}
+#root .stall-copy small{font-size:12px;line-height:1.5}
+#root .landmark-shortcuts button{font-size:13px;min-height:44px}
+#root .gate-invitation h1{font-size:25px;line-height:1.5}
+#root .gate-invitation-copy{font-size:14px;line-height:1.7}
+#root .village-header h1{font-size:22px;line-height:1.3}
+#root .village-header h1 small{display:block;font-size:12px;font-weight:450;letter-spacing:0;margin:5px 0 0}
+#root .map-objective p{font-size:12px;letter-spacing:0}
+#root .near-prompt span{font-size:15px}
+#root .near-prompt small{font-size:12px}
+.my-tour-tools{display:grid;grid-template-columns:1fr;gap:8px;margin:18px 0}
+.my-tour-tools>button{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 15px;min-height:68px;border:1px solid #d5d8c4;background:#e9eddf;border-radius:14px;color:#345747}
+.my-tour-tools>button:last-child{background:#f1e8d7;border-color:#e1d3b7}
+.my-tour-tools span{flex:1;font-size:15px;font-weight:600}.my-tour-tools small{display:block;font-size:12px;font-weight:400;color:#78816e;margin-top:4px}
+.personal-best{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e9eddf;border-radius:13px;padding:13px!important;color:#4f6d4c!important;font-size:13px!important}.personal-best strong{font-size:22px}.personal-best small{flex-basis:100%;font-size:11px}.personal-best.is-new{background:#f2e7cb;color:#936d37!important}
+.photo-keepsake>p{font-size:14px;line-height:1.85;color:#728067;margin:18px 0}.photo-spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}.photo-spots button{padding:15px 4px;background:#eee9da;border:1px solid #ded4bc;border-radius:13px;display:flex;align-items:center;flex-direction:column;gap:8px;color:#6e795c;min-height:106px}.photo-spots strong{font-size:13px}.photo-spots small{font-size:12px;color:#95937a}.photo-spots .is-here{background:#e3ead5;border-color:#adbc96}.photo-spots .is-here small{color:#527149}.keepsake-preview{display:block;width:100%;border-radius:12px;border:1px solid #e1d7c2;margin-top:22px;-webkit-touch-callout:default!important;user-select:auto!important}.photo-actions{display:flex;gap:10px;margin-top:14px}.photo-message{font-size:13px!important;color:#967751!important}
+/* Short headers give the field more room. Never shrink touch controls. */
+#root .polished-game .game-header>span:not(.timer){font-size:12px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#root .polished-game .game-heading{margin-top:3px}
+#root .polished-game .game-heading h1{font-size:22px;margin:3px 0;line-height:1.45}
+#root .polished-game .game-heading>p:last-child{display:none}
+#root .polished-game .game-score{margin-top:9px;font-size:12px}
+#root .polished-game .game-score>span:last-child{font-size:11px}
+#root .polished-game .game-score small{font-size:12px}
+#root .polished-game .game-score b{font-weight:650}
+#root .polished-game .game-progress{margin-bottom:8px}
+#root .polished-game .game-footnote{font-size:12px;padding-top:8px}
+#root .polished-game .game-footnote>span{display:none}
+#root .polished-game :is(.timer small,.runner-route,.runner-four-controls small,.jump-control small,.jump-tip,.snow-instruction,.snow-legend){font-size:12px}
+#root .polished-game .runner-route{line-height:1.5;min-height:28px}
+#root .polished-game .runner-lives{top:46px}
+#root .polished-game .jump-control{font-size:14px;min-height:50px;margin:10px 12px}
+#root .jump-tip{padding:0 8px 10px!important;line-height:1.5}
+#root .memory-table-caption>span{font-size:14px}.memory-table-caption small,.snow-booth-sign small{display:none!important}
+#root .polished-game .memory-card{box-shadow:0 4px 0 #3e281f,0 7px 9px #110d1530;border-radius:10px;isolation:isolate;transition:transform .16s,box-shadow .16s}
+#root .polished-game .card-back{border:2px solid #b69a62;box-shadow:inset 0 0 0 3px #405b4f,inset 0 0 0 4px #b69a6277;background:linear-gradient(145deg,#527568,#294d42)}
+#root .polished-game .card-back>small{display:none}
+#root .polished-game .card-front>small{font-size:10px;letter-spacing:0}
+#root .polished-game .memory-card.matched{box-shadow:0 2px 0 #3e281f;opacity:.8;animation:card-settle .42s ease-out}
+#root .polished-game .memory-shelf .is-collected{animation:shelf-arrive .45s ease-out}
+#root .polished-game .memory-table-note{font-size:11px}
+#root .polished-game .spot-toolbar{height:auto;min-height:70px;gap:3px 7px;flex-wrap:wrap;padding-bottom:6px}
+#root .polished-game .spot-toolbar>span{font-size:12px;flex-basis:100%;color:#eadbc0}
+#root .polished-game .spot-toolbar button{font-size:12px;min-height:44px;width:calc(50% - 4px);border:1px solid #cdb38a40;border-radius:9px;background:#ffe5b309}
+#root .polished-game .spot-toolbar small{font-size:12px}
+#root .polished-game .picture-label{font-size:12px;letter-spacing:0}
+#root .polished-game .picture-label small{font-size:12px}
+.spot-picture-frame{animation:photo-reveal .3s ease-out}.spot-found-mark{animation:found-ink .32s ease-out;transform-box:fill-box;transform-origin:center}
+#root .polished-game .spot-observations>small{font-size:12px;line-height:1.6}
+.snow-projectile{position:absolute;inset:0;pointer-events:none;z-index:8}.snow-projectile i{position:absolute;width:16px;height:16px;left:50%;top:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c7e6f4);box-shadow:0 1px 6px #a7dbfa88;animation:snow-toss .18s ease-out forwards}
+.snow-impact{animation:target-recoil .28s ease-out}.snow-impact:before{content:"";position:absolute;width:40px;height:40px;left:calc(50% - 20px);top:12%;border-radius:50%;border:5px dotted #effaff;animation:snow-splash .35s ease-out both}
+#root .polished-game .snow-hit-feedback{font-size:24px}
+#root .mini-ready-cover>p{font-size:15px;line-height:1.7;max-width:90%}
+#root .mini-ready-cover>small{font-size:12px}
+.mini-ready-cover .ready-skip{margin-top:16px;border:1px solid #e9d5a966;border-radius:20px;background:#e6d2a317;color:#f4dfb3;min-height:44px;padding:10px 18px;font-size:14px}
+@keyframes card-settle{0%{transform:translateY(-3px);filter:brightness(1.3)}65%{transform:translateY(2px)}100%{transform:translateY(0)}}
+@keyframes shelf-arrive{from{transform:translateY(-10px) scale(.7);opacity:.2}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes found-ink{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
+@keyframes photo-reveal{from{opacity:.4;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes snow-toss{50%{left:50%;top:18%;scale:.9}100%{left:var(--target-x);top:var(--target-y);scale:.4;opacity:0}}
+@keyframes snow-splash{to{scale:1.7;opacity:0}}
+@keyframes target-recoil{40%{translate:0 5px}100%{translate:0 0}}
+@media(max-width:360px){#root .village-header h1{font-size:20px}#root .sheet h2{font-size:21px}.passport-pages h3{flex-wrap:wrap}.passport-pages h3 small{margin-left:0}#root .polished-game .game-heading h1{font-size:20px}#root .polished-game .game-score>span:last-child{font-size:10px}#root .polished-game .game-header>span:not(.timer){font-size:11px}#root .polished-game .game-footnote{font-size:11px}}
+@media(max-height:680px){#root .polished-game .game-heading{display:none}#root .polished-game .game-footnote{padding-top:5px;font-size:11px}#root .polished-game .jump-control small{display:none}#root .polished-game .jump-tip{display:none}#root .polished-game .jump-control{min-height:46px;margin:8px}#root .polished-game .memory-table-caption>span{font-size:12px}#root .polished-game .card-front>small{display:none}}
+@media(min-width:1000px){.my-tour-tools{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#root .passport-pages *,#root .photo-keepsake *{animation:none;transition:none}.snow-projectile{display:none}}
+
+.impact-target{position:absolute;width:50px;height:70px;object-fit:contain;left:calc(50% - 25px);top:-5px;animation:target-dismiss .2s ease-out both;pointer-events:none}
+@keyframes target-dismiss{to{translate:0 12px;rotate:-10deg;opacity:0;scale:.9}}
+#root .polished-game .memory-theme-1 .card-back{background:linear-gradient(145deg,#6b5264,#453447)}
+#root .polished-game .memory-theme-2 .card-back{background:linear-gradient(145deg,#526f85,#324960)}
+
+#root .polished-game .game-header .icon-button{color:#eadbbd}
+#root .polished-game .card-number{display:none}
+@supports(height:1cqh){
+ #root .polished-game.game-memory .crafted-scene,#root .polished-game.game-snow .crafted-scene{height:min(100cqh,600px);aspect-ratio:auto;width:min(100%,430px);max-width:none}
+ #root .polished-game .spot-board{width:min(100%,calc((100cqh - 190px) * .857))}
+}

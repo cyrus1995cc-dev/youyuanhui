@@ -1,0 +1,11 @@
+/* Clear blue-hour materials carry the evening; only the HUD edge is shaded. */
+.village-shell{background:#809ec4}
+.village-shell .world-vignette{opacity:1;background:linear-gradient(#152d514d 0,transparent 145px,transparent 92%,#28426914)}
+.village-shell .village-header{color:#fff1d9;text-shadow:0 1px 3px #18304f99}
+.village-shell .village-header .eyebrow{color:#f0e3cd}
+.village-shell .village-header h1 small{color:#ede6db}
+.village-shell .park-overview{background:#809ec4}
+.village-shell .park-overview>img{filter:none}
+@media(min-width:900px){
+  .village-shell .world-vignette{background:linear-gradient(#152d514d,transparent 170px,transparent 94%,#28426914)}
+}

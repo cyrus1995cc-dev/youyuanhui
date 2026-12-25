@@ -1,0 +1,182 @@
+/* Park stationery: navigation stays light, progress carries the action. */
+.tour-guide,
+.passport-pages,
+.photo-keepsake {
+  --editorial-rule: #ded3bd;
+  --editorial-soft-rule: #e9dfcc;
+  --editorial-paper-tint: #f1eddf;
+  --editorial-green-tint: #e9eddf;
+  --editorial-ink: #3b5b4c;
+}
+
+/* Full-size hit areas; the smaller ink marks leave the illustration visible. */
+#root .tour-guide .guide-attractions .park-overview{border:2px solid #d7bd8a;border-radius:16px}
+.tour-guide .park-overview button:is(.overview-pin,.landmark-pin) {
+  display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:0;background:none;border:0;box-shadow:none;
+  width:44px;height:44px;border-radius:12px;min-width:44px;
+}
+/* In the square overview, 03 and 04 border the rink, and 05 borders
+   the wheel. Keep their centres 48px apart as the illustration shrinks.
+   Only the numbered buttons move, never the route or player position. */
+.tour-guide [data-stall=memory]{margin-top:min(0px,13% - 48px)}
+.tour-guide [data-stall=runner]{margin-left:max(0px,48px - 13%)}
+.tour-guide [data-stall=pack]{margin-top:max(0px,48px - 12.4%)}
+.tour-guide .park-overview button>span {
+  display:grid;place-items:center;font-size:11px;line-height:1.25;font-weight:600;
+  border:2px solid #fff4d8;box-shadow:0 2px 5px #291b2059;pointer-events:none;
+}
+.tour-guide .overview-pin span{width:32px;height:32px;background:var(--park-pine);border-radius:50%;color:white}
+.tour-guide .overview-pin.complete span{background:#8d5027}
+.tour-guide .landmark-pin span{background:var(--park-paper);color:#573b1e;border-radius:8px;white-space:nowrap;padding:4px}
+.tour-guide .position-pin{
+ width:14px;height:14px;transform:translate(-50%,-145%) rotate(-45deg);
+ border-radius:50% 50% 50% 0;background:#d54e29;box-shadow:0 0 0 2px #792f25ab;
+}
+.tour-guide .overview-legend{margin:10px 0 14px;font-size:11px;color:#674b2a}
+.tour-guide .overview-legend span{font-size:11px;color:#596858}
+.tour-guide .overview-legend i{width:8px;height:8px;background:#d54e29}
+#root .tour-guide .stall-item{min-height:62px;border-color:var(--editorial-rule)}
+.tour-guide .stall-symbol,.tour-guide .stall-item>svg{color:var(--park-pine)}
+.tour-guide .stall-number{font-size:12px;letter-spacing:0;font-weight:600;color:#806138}
+#root .tour-guide .stall-copy small{color:#645d4f}
+#root .tour-guide .landmark-shortcuts>button{background:#eee9da;color:#364e42;padding:8px 10px;border-radius:11px}
+.tour-guide .tour-program-card{background:#f3e7ca;border:0;min-height:60px;border-radius:12px;color:#594422;padding:12px 16px;margin-bottom:10px}
+.tour-guide .tour-program-card small{color:#665338;line-height:1.5;font-size:12px;margin-top:2px}
+.tour-guide .tour-program-card svg:first-child{color:#915e26}
+#root .sheet :is(button,summary,a):focus-visible{outline:2px solid #996820;outline-offset:2px}
+#root .sheet .park-overview button:focus-visible{outline:0;z-index:6}
+#root .sheet .park-overview button:focus-visible>span{outline:3px solid #fff;box-shadow:0 0 0 6px #123e35}
+@media(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:560px){
+ .tour-guide .guide-actions{display:flex;flex-direction:row-reverse;align-items:center;gap:14px;margin:16px 0}
+ .tour-guide .guide-actions>*{margin:0}
+ .tour-guide .guide-progress{flex:1}
+ .tour-guide .guide-tools button{padding-inline:16px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ #root .village-shell .tour-guide h2{display:inline-block;margin:0 12px 0 0;font-size:19px}
+ .tour-guide .sheet-subtitle{display:inline;margin:0}
+ .tour-guide .guide-actions{margin:8px 0 10px;gap:10px}
+ .tour-guide .guide-tools{gap:6px}
+ .tour-guide .guide-tools button{padding:0 8px;white-space:nowrap;font-size:12px}
+ .tour-guide .guide-next{padding:6px 9px;gap:6px}
+ .tour-guide .guide-progress{gap:6px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:899px){
+ .tour-guide .guide-attractions{display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(0,1fr);grid-template-areas:"map stalls" "legend stalls";gap:0 12px;align-items:start}
+ .tour-guide .guide-attractions .park-overview{grid-area:map;width:100%;margin:0}
+ .tour-guide .guide-attractions .overview-legend{grid-area:legend}
+ .tour-guide .guide-attractions .stall-list{grid-area:stalls;margin:0}
+ #root .tour-guide .stall-item{min-height:50px;padding:5px 0;gap:6px}
+ .tour-guide .stall-symbol{display:none}
+ .tour-guide .stall-copy{min-width:0}
+ .tour-guide .stall-copy small{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:639px){
+ .tour-guide .guide-next>svg:first-child{display:none}
+ .tour-guide .guide-tools button{padding:0 5px}
+ .tour-guide .overview-legend,.tour-guide .overview-legend span{font-size:10px}
+}
+@media(max-width:540px){
+ .tour-guide .guide-attractions .park-overview{width:min(100%,390px);margin:auto}
+ .tour-guide .guide-attractions .overview-legend{max-width:390px;margin-inline:auto}
+}
+@media(max-width:370px){
+ .tour-guide .overview-legend,.tour-guide .overview-legend span{font-size:10px}
+}
+@media(hover:hover){
+ .tour-guide .guide-next:hover{background:#173f39}
+ .tour-guide .guide-tools button:hover,#root .tour-guide .landmark-shortcuts button:hover,.tour-guide .stall-item:hover{background:#e7e9d9}
+ .tour-guide .park-overview button:hover>span{border-color:#efc757}
+}
+
+/* The stamps belong on a page, with space for the ink to be the artwork. */
+.passport-pages .passport-stamps > button,
+.passport-pages .passport-stamps > button.is-stamped {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--editorial-rule);
+  border-radius: 0;
+}
+
+.passport-pages .passport-stamps .stamp-go {
+  color: #b4a88d;
+}
+
+.passport-pages .passport-residents > button,
+.passport-pages .passport-residents > button.is-known {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--editorial-soft-rule);
+  border-radius: 0;
+}
+
+.passport-pages .passport-residents > button:not(.is-known) {
+  color: #8b8978;
+}
+
+.passport-pages .passport-photo {
+  background: var(--editorial-green-tint);
+  border-color: transparent;
+  border-top-color: #c2c9b1;
+  border-bottom-color: #c2c9b1;
+  border-radius: 3px;
+}
+
+.passport-pages .passport-photo-icon {
+  background: transparent;
+  border-color: transparent;
+  transform: none;
+  color: #9b7a48;
+}
+
+/* A location index and a photographic print, rather than nested boxes. */
+.photo-keepsake .photo-studio-heading {
+  padding: 6px 0 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--editorial-rule);
+  border-radius: 0;
+}
+
+.photo-keepsake .photo-studio-heading small {
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: #877b62;
+}
+
+.photo-keepsake .photo-spots button {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--editorial-rule);
+  border-radius: 0;
+}
+
+.photo-keepsake .photo-spots button.is-here {
+  background: var(--editorial-green-tint);
+  border-color: #c2c9b1;
+  border-radius: 3px;
+}
+
+.passport-pages .passport-stamps > button:active,
+.passport-pages .passport-residents > button:active,
+.photo-keepsake .photo-spots button:active {
+  background: #eee5d2;
+  border-bottom-color: #b99f70;
+}
+
+@media (hover: hover) {
+  .passport-pages .passport-stamps > button:hover,
+  .passport-pages .passport-residents > button:hover,
+  .photo-keepsake .photo-spots button:hover {
+    background: #f1eadb;
+    border-bottom-color: #b99f70;
+  }
+
+  .tour-guide .tour-program-card:hover,
+  .passport-pages .passport-photo:hover,
+  .photo-keepsake .photo-spots button.is-here:hover {
+    background: #e2e7d6;
+  }
+}
+

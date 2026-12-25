@@ -1,0 +1,155 @@
+/* The key masks use the same coordinate space as the music-box plate.
+   Only the last flipped card depresses a key, even on a matching pair. */
+.memory-canopy,
+.memory-mechanism {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.memory-canopy { overflow: hidden; }
+.music-key {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 18%, #763509ad 19.5%, #ffbc26ac 21%, #fffdb9fa 23.5%, #ffb030 25.6%, transparent 26%);
+  animation: ivory-press .3s ease-out both;
+}
+.music-key[data-key="0"], .music-key[data-key="7"] {
+  clip-path: polygon(33% 22.4%,34.9% 19.4%,38% 19.15%,36.2% 22%,37.3% 22%,36.4% 25%,30.8% 25.4%,30.8% 23.9%,31.9% 22.4%);
+}
+.music-key[data-key="1"], .music-key[data-key="6"] {
+  clip-path: polygon(37.6% 22.2%,39.5% 22.2%,40.35% 19.2%,42% 19.2%,40.35% 24.4%,36.7% 24.9%);
+}
+.music-key[data-key="2"], .music-key[data-key="5"] {
+  clip-path: polygon(42.2% 19.15%,44% 19.05%,43.8% 22%,45% 22%,44.6% 23.77%,40.5% 24.38%);
+}
+.music-key[data-key="3"], .music-key[data-key="4"] {
+  clip-path: polygon(45.2% 21.95%,46.25% 21.95%,46.7% 19%,49.88% 19%,49.88% 23.55%,44.9% 23.9%);
+}
+.music-key:is([data-key="4"],[data-key="5"],[data-key="6"],[data-key="7"]) { scale: -1 1; }
+@keyframes ivory-press {
+  from { opacity: 0; }
+  30%,65% { translate: 0 .45%; opacity: 1; }
+  to { translate: 0 0; opacity: 0; }
+}
+.music-bulb {
+  position: absolute;
+  translate: -50% -50%;
+  width: 3.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff 10%, #fffcd2 35%, #ffdf79 68%, #f79229 90%);
+  box-shadow: 0 0 4px #ffce46,0 0 11px 4px #ffad32;
+  opacity: 0;
+}
+.music-bulb.lit {
+  opacity: 1;
+  animation: lamp-warmup .46s ease-out;
+}
+@keyframes lamp-warmup {
+  from { scale: .4; opacity: .25; }
+  45% { scale: 1.4; }
+}
+
+#root .game-memory .memory-board .memory-card {
+  --rim: #edc580;
+  border-radius: 9px;
+  box-shadow: 0 1px 0 var(--rim), 0 3px 0 #915229, 0 4px 0 #512e22, 0 5px 5px #0a152db0;
+}
+/* Both faces are edge-on at 140 ms. The gilt edge is still visible then. */
+.game-memory .memory-card::before {
+  content: '';
+  position: absolute;
+  inset: 1px calc(50% - 2px);
+  border-radius: 2px;
+  background: linear-gradient(90deg,#935b34,#ffdf91,#bd7f40);
+}
+#root .game-memory .memory-card .card-back {
+  border: 1px solid var(--rim);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px #31221560, inset 0 0 0 3px #ffd89189, inset 0 -8px 12px #0a142f40;
+}
+#root .game-memory .card-back::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 5px;
+  background: linear-gradient(130deg,#ffffff18 10%,transparent 60%),
+    repeating-linear-gradient(45deg,transparent 0 5px,#ffdf9210 5px 6px),
+    repeating-linear-gradient(-45deg,transparent 0 5px,#ffdf9210 5px 6px);
+}
+#root .game-memory .card-back>svg {
+  color: #ffe5af;
+  filter: drop-shadow(0 2px 1px #141520);
+}
+#root .game-memory .memory-card>.card-front {
+  border-radius: inherit;
+  gap: 1px;
+  background: radial-gradient(ellipse at 46% 32%,#fffdf2 10%,#ffebc6 72%,#eac384);
+}
+#root .game-memory .memory-board .memory-card.matched {
+  opacity: 1;
+  box-shadow: 0 1px 0 #f9d897,0 2px 0 #765434,0 3px 4px #1c1b1870;
+}
+#root .game-memory .memory-card.matched .card-front {
+  background: radial-gradient(ellipse at top,#fffbdf,#d7e2bb 92%);
+  border-color: var(--rim);
+}
+#root .game-memory .memory-card .card-front>small {
+  color: #553923;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#root .game-memory .memory-card .card-front .pair-check {
+  inset: 2px 2px auto auto;
+  width: 11px;
+  height: 11px;
+  padding: 1px;
+  stroke-width: 3;
+  color: #fff8da;
+  background: #20624e;
+  box-shadow: 0 1px 2px #51301254;
+}
+#root .game-memory .memory-card.matched img {
+  translate: -4% 0;
+  max-width: 68%;
+}
+#root .game-memory .memory-shelf .is-collected {
+  background: radial-gradient(ellipse,#fff3b68f,transparent 73%);
+}
+#root .game-memory .memory-shelf .is-collected img {
+  filter: drop-shadow(0 1px 1px #3b231c) drop-shadow(0 0 3px #ffc34e);
+}
+/* On a short screen the score is already in the header. Preserve the keys
+   and the four rows of touch targets in the space formerly used by the caption. */
+@media (max-height:680px) and (orientation:portrait) {
+  #root .game-memory.polished-game .memory-collection { background-size: 100% 100%; }
+  #root .game-memory.polished-game .memory-table-caption { display:none; }
+  #root .game-memory.polished-game .memory-board { top:30%; bottom:14%; }
+  #root .game-memory.polished-game .memory-shelf { bottom:3.5%; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  /* In the landscape layout the canopy moves to the collection column. */
+  #root .village-shell .game-memory .memory-canopy {
+    position: relative;
+    grid-area: 1/2;
+    align-self: start;
+    border-radius: 8px;
+    aspect-ratio: 2.78;
+    background-image: inherit;
+    background-size: 100% 347.5%;
+    background-position: top center;
+  }
+  .memory-mechanism { height: 347.5%; }
+  #root .village-shell .game-memory .memory-table-caption {
+    margin-top: 46px;
+    padding: 3px;
+    gap: 0;
+  }
+  #root .village-shell .game-memory .memory-table-caption>span { display:none; }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px) {
+  #root .village-shell .game-memory .memory-table-caption { margin-top: 33px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .music-key { opacity: .68; }
+}

@@ -1,0 +1,32 @@
+/* Independent v3 environment plates. Interactive layers remain separate. */
+.gift-lobby-backdrop{background-image:linear-gradient(transparent 52%,#fff5e4 98%),url('/assets/remake-v3/minigames/catch-workshop.webp')}
+#root .polished-game .memory-collection{background-image:url('/assets/remake-v3/minigames/memory-musicbox.webp')}
+#root .polished-game .memory-table-caption{top:30.5%;height:7%;left:9%;right:9%;background:#163d2ef0;border-color:#d8b16d80;box-shadow:0 2px 5px #10251a80}
+#root .polished-game .memory-board{top:39%;bottom:17%;left:9%;right:9%;gap:6px}
+#root .polished-game .memory-shelf{bottom:5.5%;height:8%;left:9%;right:9%;border-color:#a16a35;background:none}
+#root .polished-game .memory-table-note{bottom:1%;width:fit-content;margin-inline:auto;padding:2px 9px;font-size:11px;color:#fff6e5;background:#44251aeb;border-radius:6px;text-shadow:none}
+#root .village-shell .polished-game.game-spot{background:linear-gradient(#101e36e5,#142b3abf 25%,#12252b59 60%,#102734e8),url('/assets/remake-v3/minigames/spot-observatory.webp') center/cover}
+#root .game-spot .spot-picture-frame{border:2px solid #c6a467;background:#18392f;box-shadow:0 0 0 2px #163b32,0 6px 14px #060e1a73}
+#root .game-spot .picture-label{color:#f5e5be;background:#25473d}
+#root .game-spot .picture-label :is(b,small){color:#e4c890}
+#root .game-spot .spot-toolbar{color:#fff6e5}
+#root .game-spot .spot-toolbar button{background:#153c38ed;color:#fff6e5;border-color:#d6ad6880}
+#root .game-spot .spot-toolbar button:not(:disabled):active{background:#24574d}
+#root .game-spot .spot-observations{padding:5px 7px;background:#172e32e6;border-radius:8px;color:#eadbc0}
+#root .game-snow .snow-gallery{background-image:url('/assets/remake-v3/minigames/snow-ice-gallery.webp');background-color:#353756}
+#root .game-snow .gallery-marquee{top:7%;text-shadow:0 2px 3px #38190f}
+#root .game-snow .gallery-round{top:23.5%;color:#fff6e5;background:#153842df;border-radius:20px;padding:3px;font-size:11px}
+.game-snow .gallery-streak,.game-snow .gallery-legend{background:#153842e0;border:0;border-radius:12px;padding:3px 9px;font-size:11px;color:#fff6e5}
+.game-snow .gallery-streak>small{font-size:10px;color:#ffe3a3}
+.game-snow .gallery-legend>span:last-child{color:#ffd2c3}
+@media(orientation:landscape) and (max-height:500px){
+ #root .village-shell .game-snow .gallery-marquee{display:block;top:8%}
+}
+/* Crop the decorative canopy on short portrait screens to protect 44px cards. */
+@media(max-height:680px) and (orientation:portrait){
+ #root .polished-game .memory-collection{background-size:100% 125%;background-position:center bottom}
+ #root .polished-game .memory-table-caption{top:13%;height:7.5%}
+ #root .polished-game .memory-board{top:23%;bottom:14%;gap:4px}
+ #root .polished-game .memory-shelf{bottom:3%;height:8%}
+ #root .polished-game .memory-table-note{display:none}
+}
